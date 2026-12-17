@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantumpatch-mcp"
+version = "0.1.0"
+description = "Official Model Context Protocol (MCP) server exposing QuantumPatch PQC scanning, verification, CBOM, dependency audit, and TLS 1.3 ML-KEM tools."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "QuantumPatch contributors" }]
+keywords = ["post-quantum", "cryptography", "pqc", "ml-kem", "ml-dsa", "cbom", "sarif", "security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = [
+    # with the parsers: without them the scanner misses about a fifth of what it finds in JS/TS, Java, Go, C# and C/C++
+    "quantumpatch-engine[parsers]>=0.1.0",
+    "mcp>=2.0.0",
+    "httpx2>=2.10.0",
+    "starlette>=0.27",
+    "uvicorn>=0.31.1",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+quantumpatch-mcp = "quantumpatch_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Abbas-coding/quantumpatch"
+Documentation = "https://github.com/Abbas-coding/quantumpatch/blob/main/packages/mcp/README.md"
+Changelog = "https://github.com/Abbas-coding/quantumpatch/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Abbas-coding/quantumpatch/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["quantumpatch_mcp*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

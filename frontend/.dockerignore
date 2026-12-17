@@ -1,0 +1,14 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# The frontend image is built from this folder: keep secrets and local builds out.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+out
+tests
+*.log
+e2e
+playwright.config.ts
+playwright-report
+test-results

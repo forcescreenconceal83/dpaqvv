@@ -1,0 +1,538 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Data-impact labels: would swapping this finding's algorithm break existing data or another system?
+# block = Tier-2c (stored/external), safe = a drop-in swap is fine. Labelled by hand after the classifier
+# was frozen (held-out score at freeze: 12/89 unsafe swaps blocked = 13% recall, 92% precision).
+repo: mybb
+url: https://github.com/mybb/mybb
+commit: 5c00e19fc54fe338165eb34a7db9c2065194dd50
+findings:
+  - file: admin/inc/functions_themes.php
+    line: 583
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 965
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 966
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 967
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 968
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 969
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 970
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 971
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 972
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 973
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 974
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 975
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 976
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 977
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 978
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 979
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 980
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 981
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 982
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 983
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 984
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 985
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 986
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 987
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 988
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 989
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 990
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 991
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 992
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 993
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 994
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 995
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 996
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 997
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 998
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 999
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1000
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1001
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1002
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1003
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1004
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1005
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1006
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1007
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1008
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1009
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/inc/functions_themes.php
+    line: 1010
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: admin/index.php
+    line: 277
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: admin/modules/tools/backupdb.php
+    line: 183
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: admin/modules/user/users.php
+    line: 664
+    algorithm: MD5
+    expect: block
+    why: "Gravatar requires MD5 of the email"
+  - file: admin/modules/user/users.php
+    line: 697
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: admin/modules/user/users.php
+    line: 3460
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/cachehandlers/apc.php
+    line: 47
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/cachehandlers/apcu.php
+    line: 46
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/cachehandlers/eaccelerator.php
+    line: 47
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/cachehandlers/memcache.php
+    line: 89
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/cachehandlers/memcached.php
+    line: 89
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/cachehandlers/redis.php
+    line: 99
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/cachehandlers/xcache.php
+    line: 47
+    algorithm: MD5
+    expect: safe
+    why: "cache key prefix: old entries just miss"
+  - file: inc/class_captcha.php
+    line: 184
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: inc/class_feedparser.php
+    line: 169
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/class_mailhandler.php
+    line: 288
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/class_mailhandler.php
+    line: 343
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/class_session.php
+    line: 163
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/class_session.php
+    line: 560
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: inc/functions.php
+    line: 752
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/functions.php
+    line: 1824
+    algorithm: MD5
+    expect: block
+    why: "forum-password cookie compared with cookies already in browsers"
+  - file: inc/functions.php
+    line: 1883
+    algorithm: MD5
+    expect: block
+    why: "forum-password cookie compared with cookies already in browsers"
+  - file: inc/functions_serverstats.php
+    line: 217
+    algorithm: SHA-1
+    expect: block
+    why: "client id sent to the MyBB stats server"
+  - file: inc/functions_upload.php
+    line: 513
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: inc/functions_user.php
+    line: 246
+    algorithm: MD5
+    expect: block
+    why: "stored password hash"
+  - file: inc/mailhandlers/smtp.php
+    line: 589
+    algorithm: MD5
+    expect: block
+    why: "SMTP CRAM-MD5: the protocol fixes MD5"
+  - file: inc/mailhandlers/smtp.php
+    line: 600
+    algorithm: MD5
+    expect: block
+    why: "SMTP CRAM-MD5: the protocol fixes MD5"
+  - file: inc/mailhandlers/smtp.php
+    line: 602
+    algorithm: MD5
+    expect: block
+    why: "SMTP CRAM-MD5: the protocol fixes MD5"
+  - file: inc/src/Hashing/MybbHasher.php
+    line: 28
+    algorithm: MD5
+    expect: block
+    why: "stored password hash"
+  - file: inc/src/Maintenance/functions_data.php
+    line: 718
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: inc/upgrades/upgrade17.php
+    line: 725
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 726
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 727
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 728
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 729
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 730
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 731
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 732
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 733
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 739
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: inc/upgrades/upgrade17.php
+    line: 740
+    algorithm: MD5
+    expect: block
+    why: "theme class keys are matched with keys parse_css builds from stored themes"
+  - file: misc.php
+    line: 221
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: misc.php
+    line: 874
+    algorithm: MD5
+    expect: block
+    why: "forum-password cookie compared with cookies already in browsers"
+  - file: newreply.php
+    line: 180
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: newreply.php
+    line: 474
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: newreply.php
+    line: 680
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: newthread.php
+    line: 137
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: private.php
+    line: 202
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1107
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1187
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1248
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1328
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1418
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1520
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: search.php
+    line: 1639
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) sid column (SHA-256 hex is 64 chars)"
+  - file: showthread.php
+    line: 1139
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: showthread.php
+    line: 1141
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"
+  - file: usercp.php
+    line: 1891
+    algorithm: MD5
+    expect: block
+    why: "Gravatar requires MD5 of the email"
+  - file: usercp.php
+    line: 1935
+    algorithm: MD5
+    expect: safe
+    why: "transient or recomputed value, not stored in a size-limited column"
+  - file: xmlhttp.php
+    line: 708
+    algorithm: MD5
+    expect: block
+    why: "random id stored in a varchar(32) column (SHA-256 hex is 64 chars)"

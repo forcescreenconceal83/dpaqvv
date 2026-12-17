@@ -1,0 +1,8 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+repo: hiredis
+findings: []
+
+# Deliberately not counted:
+# - ssl.c:328-346: uses TLS_client_method() with SSL_CTX_set_min_proto_version(..., TLS1_2_VERSION),
+#   and for OpenSSL < 1.1.0 uses SSLv23_client_method() paired with SSL_OP_NO_SSLv2 | SSL_OP_NO_SSLv3 |
+#   SSL_OP_NO_TLSv1 | SSL_OP_NO_TLSv1_1 (TLS 1.2+ floor; no weak crypto).

@@ -1,0 +1,1087 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+repo: jwt-dotnet
+findings:
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 78
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 82
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 86
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 96
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 100
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 104
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 114
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 118
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 122
+    algorithm: JWT-ES256
+    verdict: real
+    why: "constructs ES256/ES384/ES512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 70
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 74
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 78
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 88
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 92
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 96
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 106
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 110
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 114
+    algorithm: JWT-RS256
+    verdict: real
+    why: "constructs RS256/RS384/RS512 JWT signing/verifying algorithm"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 69
+    algorithm: ECDSA
+    verdict: noise
+    why: "exception message inside inactive #else preprocessor branch"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 15
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 33
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 51
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 69
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 88
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 106
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 19
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 31
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 43
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 430
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Models/TestData.cs
+    line: 121
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 258
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs
+    line: 18
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs
+    line: 36
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs
+    line: 54
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 61
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 123
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 126
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 127
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 128
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 136
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 146
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 155
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 160
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 165
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 174
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 179
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 184
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 193
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 200
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 207
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 218
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 222
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 68
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 69
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 70
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 76
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 77
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 78
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 84
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 85
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 86
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Builder/JwtBuilderEncodeTests.cs
+    line: 378
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Builder/JwtBuilderEncodeTests.cs
+    line: 379
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Builder/JwtBuilderEncodeTests.cs
+    line: 381
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtBuilderEndToEndTests.cs
+    line: 20
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 282
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 297
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 311
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 312
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 409
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 412
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 415
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 420
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Models/TestData.cs
+    line: 107
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 269
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 273
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 277
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 285
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 300
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 304
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 308
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 377
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 381
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 385
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs
+    line: 30
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs
+    line: 48
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs
+    line: 67
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 27
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 45
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 63
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 82
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 100
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs
+    line: 118
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Builder/JwtBuilderDecodeTests.cs
+    line: 40
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Builder/JwtBuilderDecodeTests.cs
+    line: 58
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtBuilderEndToEndTests.cs
+    line: 57
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtDecoderTests.cs
+    line: 53
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtDecoderTests.cs
+    line: 77
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtDecoderTests.cs
+    line: 99
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 286
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 300
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 304
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 308
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 9
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/ES256Algorithm.cs
+    line: 8
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/ES384Algorithm.cs
+    line: 8
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/ES512Algorithm.cs
+    line: 8
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/JwtAlgorithmName.cs
+    line: 54
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/JwtAlgorithmName.cs
+    line: 59
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/JwtAlgorithmName.cs
+    line: 64
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/SpanAlgorithmExtensions.cs
+    line: 8
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment / XML doc mention"
+  - file: src/JWT/Algorithms/RS1024Algorithm.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS1024Algorithm.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS2048Algorithm.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS2048Algorithm.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS256Algorithm.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS256Algorithm.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS384Algorithm.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS384Algorithm.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS4096Algorithm.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS4096Algorithm.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS512Algorithm.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RS512Algorithm.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 10
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 17
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 29
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 43
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 47
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 50
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 54
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 11
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 12
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 25
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/RSAlgorithmFactory.cs
+    line: 33
+    algorithm: RSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 11
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 19
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 34
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 56
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 59
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 79
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 13
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 14
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 29
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ECDSAAlgorithmFactory.cs
+    line: 39
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ES256Algorithm.cs
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ES256Algorithm.cs
+    line: 29
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ES384Algorithm.cs
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ES384Algorithm.cs
+    line: 29
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ES512Algorithm.cs
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Algorithms/ES512Algorithm.cs
+    line: 29
+    algorithm: ECDSA
+    verdict: noise
+    why: "C# type annotation / signature (not a crypto call)"
+  - file: src/JWT/Compatibility/System.Security.Cryptography/HashAlgorithmName.cs
+    line: 11
+    algorithm: MD5
+    verdict: noise
+    why: "polyfill constant mirroring .NET HashAlgorithmName"
+  - file: src/JWT/Compatibility/System.Security.Cryptography/HashAlgorithmName.cs
+    line: 12
+    algorithm: SHA-1
+    verdict: noise
+    why: "polyfill constant mirroring .NET HashAlgorithmName"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 324
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 345
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 17
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 29
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 41
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 71
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 79
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 34
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 425
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 428
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 506
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 572
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 574
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 576
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 63
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 19
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 31
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 43
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 69
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 84
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 97
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 122
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 136
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 141
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 146
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 155
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 160
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 165
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 174
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 179
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 184
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 193
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 200
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmTests.cs
+    line: 207
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 534
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 605
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 607
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 609
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 254
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 255
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 256
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 267
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 271
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 281
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 282
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 283
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 298
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 302
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 375
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 379
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/WycheproofTests.cs
+    line: 383
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs
+    line: 571
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 68
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 69
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 70
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 76
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 77
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs
+    line: 78
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 61
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "_privateKey.SignData with RSASignaturePadding.Pkcs1"
+  - file: src/JWT/Algorithms/RSAlgorithm.cs
+    line: 68
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "_publicKey.VerifyData with RSASignaturePadding.Pkcs1"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 64
+    algorithm: ECDSA
+    verdict: real
+    found_by: review
+    why: "_privateKey.SignData"
+  - file: src/JWT/Algorithms/ECDSAAlgorithm.cs
+    line: 67
+    algorithm: ECDSA
+    verdict: real
+    found_by: review
+    why: "_publicKey.VerifyData"
+
+# Deliberately not counted:
+# - RS1024/RS2048/RS4096Algorithm constructors in RSAlgorithmFactory.cs (custom non-standard JWT names using SHA-512; not matched by RS256/384/512 rule).
+# - HMACSHA256/384/512Algorithm: symmetric HMAC-SHA256+ (quantum-resistant for auth).
+# - RSAlgorithm.cs:59,66 and ECDSAAlgorithm.cs:73,76 / RSAlgorithm.cs:86,90: net35/net40 and Span overloads of the same SignData/VerifyData operations.

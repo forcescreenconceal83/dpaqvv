@@ -1,0 +1,530 @@
+repo: node-saml
+# Labelled 2026-12-19 by reading each hit, then searching src/ for crypto the scanner missed
+# (found_by: review). Rules: see ../README.md. Added as an unseen repo before Tree-sitter work.
+findings:
+  - file: docs/xml-signing-example.js
+    line: 20
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "documentation example, not shipped"
+
+  - file: src/algorithms.ts
+    line: 22
+    algorithm: SHA-1
+    verdict: real
+    why: "sha1 is an accepted signature algorithm option (configuration point)"
+
+  - file: src/algorithms.ts
+    line: 23
+    algorithm: SHA-1
+    verdict: real
+    why: "sha1 is an accepted digest algorithm option"
+
+  - file: src/algorithms.ts
+    line: 103
+    algorithm: RSA-Signature
+    verdict: real
+    why: "exported (deprecated) signer: RSA-SHA256 signatures"
+
+  - file: src/algorithms.ts
+    line: 105
+    algorithm: RSA-Signature
+    verdict: real
+    why: "exported (deprecated) signer: RSA-SHA512 signatures"
+
+  - file: src/algorithms.ts
+    line: 108
+    algorithm: RSA-Signature
+    verdict: real
+    why: "exported (deprecated) signer: RSA-SHA1, also the default case"
+
+  - file: src/metadata.ts
+    line: 388
+    algorithm: AES-128
+    verdict: real
+    why: "SP metadata advertises aes128-gcm content encryption"
+
+  - file: src/metadata.ts
+    line: 390
+    algorithm: AES-128
+    verdict: real
+    why: "SP metadata advertises aes128-cbc content encryption"
+
+  - file: src/saml.ts
+    line: 545
+    algorithm: SHA-1
+    verdict: real
+    why: "the default signatureAlgorithm is sha1"
+
+  - file: src/xml.ts
+    line: 58
+    algorithm: AES-128
+    verdict: noise
+    why: "name in the set of deprecated algorithms, used only to log a warning"
+
+  - file: src/xml.ts
+    line: 60
+    algorithm: 3DES
+    verdict: noise
+    why: "name in the set of deprecated algorithms, used only to log a warning"
+
+  - file: src/xml.ts
+    line: 119
+    algorithm: AES-128
+    verdict: noise
+    why: "algorithm names inside a log message"
+
+  # ---- likely noise: tests, fixtures, comments and mentions (each checked)
+  - {file: 'docs/xml-signing-example.js', line: 27, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'docs/xml-signing-example.js', line: 27, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'docs/xml-signing-example.js', line: 33, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'docs/xml-signing-example.js', line: 33, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/algorithms.ts', line: 19, algorithm: SHA-1, verdict: noise, why: "in a comment"}
+  - {file: 'src/algorithms.ts', line: 26, algorithm: SHA-1, verdict: noise, why: "in a comment"}
+  - {file: 'src/algorithms.ts', line: 52, algorithm: SHA-1, verdict: noise, why: "in a comment"}
+  - {file: 'src/algorithms.ts', line: 60, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/crypto.ts', line: 31, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/crypto.ts', line: 45, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/types.ts', line: 3, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/xml.ts', line: 134, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/xml.ts', line: 150, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'test/algorithms.spec.ts', line: 24, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 29, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 46, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 47, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 48, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 73, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 78, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 82, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 112, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 401, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 435, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/algorithms.spec.ts', line: 469, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/inResponseTo.spec.ts', line: 112, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/saml-post-signing-tests.spec.ts', line: 15, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/saml-post-signing-tests.spec.ts', line: 75, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/saml-post-signing-tests.spec.ts', line: 392, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/saml-post-signing-tests.spec.ts', line: 454, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/acme_tools_com.key', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/cert.pem', line: 1, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/cert.pem', line: 1, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/key.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/pub.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/testshib encryption cert.pem', line: 1, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/testshib encryption cert.pem', line: 1, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/testshib encryption pub.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/static/testshib encryption pvk.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 1434, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 2085, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 2164, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 2258, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 2285, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3180, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3206, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3233, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3295, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3323, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3349, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3410, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3768, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/tests.spec.ts', line: 3800, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/xml.spec.ts', line: 18, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/xml.spec.ts', line: 22, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/xml.spec.ts', line: 58, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/xml.spec.ts', line: 62, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/xml.spec.ts', line: 98, algorithm: 3DES, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/xml.spec.ts', line: 102, algorithm: 3DES, verdict: noise, why: "in a test or fixture (not shipped)"}
+
+  # ---- missed by the scanner
+  - file: src/algorithms.ts
+    line: 71
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "XML signatures use rsa-sha256 (xmldsig-more URI); XML-DSig algorithm URIs aren't recognised"
+
+  - file: src/algorithms.ts
+    line: 74
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "sha256-rsa-MGF1 (RSA-PSS) signature URI"
+
+  - file: src/algorithms.ts
+    line: 76
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "rsa-sha512 signature URI"
+
+  - file: src/algorithms.ts
+    line: 79
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "rsa-sha1 signature URI (the default signatureAlgorithm)"
+
+  - file: src/algorithms.ts
+    line: 79
+    algorithm: SHA-1
+    verdict: real
+    found_by: review
+    why: "rsa-sha1 signs a SHA-1 digest"
+
+  - file: src/algorithms.ts
+    line: 91
+    algorithm: SHA-1
+    verdict: real
+    found_by: review
+    why: "xmldsig#sha1 digest URI"
+
+  - file: src/algorithms.ts
+    line: 108
+    algorithm: SHA-1
+    verdict: real
+    found_by: review
+    why: "RSA-SHA1 also uses SHA-1; only the RSA part is reported"
+
+  - file: src/xml.ts
+    line: 49
+    algorithm: RSA
+    verdict: real
+    found_by: review
+    why: "encrypted assertions are decrypted with an RSA private key (RSA key transport, harvest-now-decrypt-later)"
+
+  - file: src/saml.ts
+    line: 1635
+    algorithm: RSA-Signature
+    verdict: real
+    found_by: review
+    why: "Redirect-binding signatures are verified with crypto.createVerify (RSA)"
+
+# Not counted: crypto.randomBytes for IDs (fine); X.509 certificates are supplied by the deployment, not committed
+  # (those in test/static are fixtures). createVerify("RSA-SHA1") in docs/ is only caught as a mention.
+
+  # ---- found after adding XML-DSig/XML-Enc URI and signature rules (2026-12-19)
+  - file: src/xml.ts
+    line: 132
+    algorithm: RSA
+    verdict: noise
+    why: "the rsa-1_5 URI is only compared, to log a deprecation warning; the RSA decryption itself is xml.ts:49"
+  - file: src/xml.ts
+    line: 140
+    algorithm: RSA
+    verdict: noise
+    why: "the rsa-oaep URI is only compared, to check its digest; the RSA decryption itself is xml.ts:49"
+  - file: src/saml.ts
+    line: 1643
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "rsa-sha384 is only compared, to skip a warning; the verification itself is saml.ts:1635"
+  - file: src/saml.ts
+    line: 1646
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "algorithm URIs inside a log message"
+  - file: docs/xml-signing-example.js
+    line: 27
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "documentation example, not shipped"
+  - file: docs/xml-signing-example.js
+    line: 20
+    algorithm: SHA-1
+    verdict: noise
+    why: "documentation example, not shipped"
+
+  # ---- likely noise found after the XML-DSig/curve/signature rules (each group checked)
+  - {file: "src/algorithms.ts", line: 97, algorithm: RSA-Signature, verdict: noise, why: "in a comment"}
+  - {file: "test/algorithms.spec.ts", line: 13, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 13, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 14, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 15, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 16, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 19, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 143, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 170, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 194, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 347, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 356, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 364, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 372, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/algorithms.spec.ts", line: 383, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/assertionReplay.spec.ts", line: 140, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/decryptionPvk.spec.ts", line: 84, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/idpIssuer.spec.ts", line: 120, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/inResponseTo.spec.ts", line: 109, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/inResponseTo.spec.ts", line: 112, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 36, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 36, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 53, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 96, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 96, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 113, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 159, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 221, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 287, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 349, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 413, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 413, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 430, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 475, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 475, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/saml-post-signing-tests.spec.ts", line: 492, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/idp_slo_redirect.json", line: 4, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/idp_slo_redirect.json", line: 4, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_bad_expiration.xml", line: 6, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_bad_expiration.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_bad_signature.xml", line: 6, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_bad_signature.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_bad_signature.xml", line: 12, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_encrypted_name_id.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_encrypted_name_id.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_encrypted_name_id.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_encrypted_name_id.xml", line: 13, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_good_signature.xml", line: 7, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_good_signature.xml", line: 7, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_good_signature.xml", line: 13, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_session_index.xml", line: 7, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_session_index.xml", line: 7, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/logout_request_with_session_index.xml", line: 13, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response-with-uncomplete-attribute.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response-with-uncomplete-attribute.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response-with-uncomplete-attribute.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-double-subjectconfirmation.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-double-subjectconfirmation.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-double-subjectconfirmation.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-double-subjectconfirmation.xml", line: 16, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-double-subjectconfirmation.xml", line: 16, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-double-subjectconfirmation.xml", line: 22, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-empty-subjectconfirmation.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-empty-subjectconfirmation.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-empty-subjectconfirmation.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-empty-subjectconfirmation.xml", line: 16, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-empty-subjectconfirmation.xml", line: 16, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-empty-subjectconfirmation.xml", line: 22, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-no-subjectconfirmation.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-no-subjectconfirmation.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-no-subjectconfirmation.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-no-subjectconfirmation.xml", line: 16, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-no-subjectconfirmation.xml", line: 16, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/response.root-signed.message-signed-no-subjectconfirmation.xml", line: 22, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/logoutrequest.root-signed.duplicate-root-id.xml", line: 7, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/logoutrequest.root-signed.duplicate-root-id.xml", line: 7, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/logoutrequest.root-signed.duplicate-root-id.xml", line: 13, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-carries-assertion-signature.assertion-unsigned.xml", line: 4, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-carries-assertion-signature.assertion-unsigned.xml", line: 4, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-carries-assertion-signature.assertion-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-resigned-by-attacker-assertion-unsigned-attackers-cert-at-keyinfo.xml", line: 7, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-resigned-by-attacker-assertion-unsigned-attackers-cert-at-keyinfo.xml", line: 7, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-resigned-by-attacker-assertion-unsigned-attackers-cert-at-keyinfo.xml", line: 13, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-2references.assertion-unsigned.xml", line: 3, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-2references.assertion-unsigned.xml", line: 3, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-transforms.assertion-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-transforms.assertion-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-transforms.assertion-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-twice.assertion-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-twice.assertion-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-twice.assertion-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-twice.assertion-unsigned.xml", line: 9, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-twice.assertion-unsigned.xml", line: 9, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-twice.assertion-unsigned.xml", line: 10, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-uri-with-quote.assertion-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-uri-with-quote.assertion-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-uri-with-quote.assertion-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-uri-without-hash.assertion-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-uri-without-hash.assertion-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed-uri-without-hash.assertion-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed-encrypted.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed-encrypted.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed-encrypted.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed-encrypted.xml", line: 12, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed.xml", line: 14, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed.xml", line: 14, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-invalidly-signed.xml", line: 15, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.1advice-signed.xml", line: 42, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.1advice-signed.xml", line: 65, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.1advice-signed.xml", line: 66, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 65, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 66, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.2advice-signed.xml", line: 42, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.2advice-signed.xml", line: 90, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.2advice-signed.xml", line: 91, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 90, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 91, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.xml", line: 38, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-signed.xml", line: 39, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-unsigned.1advice-unsigned.xml", line: 66, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-unsigned.2advice-unsigned.xml", line: 91, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.assertion-unsigned.xml", line: 39, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.multiple-root-elements.xml", line: 15, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.multiple-root-elements.xml", line: 15, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-signed.multiple-root-elements.xml", line: 21, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed-transforms.xml", line: 9, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed-transforms.xml", line: 9, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed-transforms.xml", line: 10, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.1advice-signed.xml", line: 42, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.1advice-signed.xml", line: 65, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.1advice-unsigned.xml", line: 65, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.assertion-unsigned.xml", line: 9, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.assertion-unsigned.xml", line: 9, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.assertion-unsigned.xml", line: 10, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/invalid/response.root-unsigned.assertion-signed.xml", line: 38, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-signed.xml", line: 42, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-signed.xml", line: 65, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-signed.xml", line: 66, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 14, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 14, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.1advice-unsigned.xml", line: 15, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-signed.xml", line: 42, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-signed.xml", line: 90, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-signed.xml", line: 91, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 14, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 14, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.2advice-unsigned.xml", line: 15, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.xml", line: 14, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.xml", line: 14, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-signed.xml", line: 15, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-13-signature.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-13-signature.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-13-signature.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-13.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-13.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-13.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-encrypted.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-encrypted.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-encrypted.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-encrypted.xml", line: 12, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-xd-signature.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-xd-signature.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-xd-signature.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-xd.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-xd.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned-xd.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.1advice-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.1advice-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.1advice-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.2advice-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.2advice-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.2advice-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.sha256-rsa-mgf1.xml", line: 4, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.xml", line: 5, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.xml", line: 5, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-signed.assertion-unsigned.xml", line: 6, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.1advice-signed.xml", line: 42, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.1advice-signed.xml", line: 65, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.1advice-unsigned.xml", line: 9, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.1advice-unsigned.xml", line: 9, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.1advice-unsigned.xml", line: 10, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.xml", line: 9, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.xml", line: 9, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signatures/valid/response.root-unsigned.assertion-signed.xml", line: 10, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/signedMetadata.xml", line: 2, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/sp_slo_redirect.json", line: 3, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/sp_slo_redirect.json", line: 3, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/sp_slo_redirect_failure.json", line: 3, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/sp_slo_redirect_failure.json", line: 3, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/testshib encrypted response.xml", line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/static/testshib encrypted response.xml", line: 1, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1257, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1257, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1258, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1650, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1650, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1730, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1730, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1744, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1744, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1764, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1764, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1784, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1784, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1808, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1808, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1845, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1845, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1871, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1871, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1884, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1884, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1897, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1897, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1910, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1910, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1913, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1913, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1927, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1927, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1940, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1940, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1965, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1965, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1990, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 1990, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2015, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2015, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2039, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2039, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2218, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2269, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2269, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2296, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2296, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2796, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2796, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2870, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2870, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2936, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 2936, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3008, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3008, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3104, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3104, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3127, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3127, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3150, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3150, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3254, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3254, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3375, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3375, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3432, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3432, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3433, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3477, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3477, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3478, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3527, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3527, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3528, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3577, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3577, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 3578, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 4056, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 4062, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/tests.spec.ts", line: 4352, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 23, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 43, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 63, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 83, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 103, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 124, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+
+  # ---- found by the Tree-sitter analyzer (2026-12-19): xml-encryption calls in tests
+  - {file: "test/assertionReplay.spec.ts", line: 16, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/decryptionPvk.spec.ts", line: 11, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/idpIssuer.spec.ts", line: 9, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 9, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/xml.spec.ts", line: 10, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}

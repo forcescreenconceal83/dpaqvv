@@ -1,0 +1,1354 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+repo: jwt-cpp
+findings:
+  - file: include/jwt-cpp/jwt.h
+    line: 965
+    algorithm: RSA
+    verdict: real
+    why: "OpenSSL 3.0 EVP_PKEY_CTX_new_from_name(nullptr, 'RSA', nullptr)"
+  - file: include/jwt-cpp/jwt.h
+    line: 1138
+    algorithm: ECDSA
+    verdict: real
+    why: "maps P-256 JWK curve to NID_X9_62_prime256v1"
+  - file: include/jwt-cpp/jwt.h
+    line: 1140
+    algorithm: ECDSA
+    verdict: real
+    why: "maps P-384 JWK curve to NID_secp384r1"
+  - file: include/jwt-cpp/jwt.h
+    line: 1142
+    algorithm: ECDSA
+    verdict: real
+    why: "maps P-521 JWK curve to NID_secp521r1"
+  - file: include/jwt-cpp/jwt.h
+    line: 1204
+    algorithm: ECDSA
+    verdict: real
+    why: "OpenSSL 3.0 EVP_PKEY_CTX_new_from_name(nullptr, 'EC', nullptr)"
+  - file: include/jwt-cpp/jwt.h
+    line: 202
+    algorithm: ECDSA
+    verdict: noise
+    why: "error_category message string"
+  - file: include/jwt-cpp/jwt.h
+    line: 203
+    algorithm: ECDSA
+    verdict: noise
+    why: "error_category message string"
+  - file: include/jwt-cpp/jwt.h
+    line: 307
+    algorithm: ECDSA
+    verdict: noise
+    why: "error_category message string"
+  - file: include/jwt-cpp/jwt.h
+    line: 1116
+    algorithm: ECDSA
+    verdict: real
+    why: "maps P-256 JWK curve to OpenSSL prime256v1"
+  - file: include/jwt-cpp/jwt.h
+    line: 1118
+    algorithm: ECDSA
+    verdict: real
+    why: "maps P-384 JWK curve to OpenSSL secp384r1"
+  - file: include/jwt-cpp/jwt.h
+    line: 1120
+    algorithm: ECDSA
+    verdict: real
+    why: "maps P-521 JWK curve to OpenSSL secp521r1"
+  - file: include/jwt-cpp/jwt.h
+    line: 1224
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 1250
+    algorithm: ECDSA
+    verdict: real
+    why: "allocates OpenSSL EC_KEY with EC_KEY_new()"
+  - file: include/jwt-cpp/jwt.h
+    line: 1251
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 1252
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 1272
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 1577
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 1604
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 2108
+    algorithm: JWT-RS256
+    verdict: real
+    why: "rs256 algorithm class passes RS256 and EVP_sha256"
+  - file: include/jwt-cpp/jwt.h
+    line: 2123
+    algorithm: JWT-RS256
+    verdict: real
+    why: "rs384 algorithm class passes RS384 and EVP_sha384"
+  - file: include/jwt-cpp/jwt.h
+    line: 2138
+    algorithm: JWT-RS256
+    verdict: real
+    why: "rs512 algorithm class passes RS512 and EVP_sha512"
+  - file: include/jwt-cpp/jwt.h
+    line: 2155
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 2155
+    algorithm: JWT-ES256
+    verdict: real
+    why: "es256 algorithm class passes ES256 and EVP_sha256"
+  - file: include/jwt-cpp/jwt.h
+    line: 2172
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 2172
+    algorithm: JWT-ES256
+    verdict: real
+    why: "es384 algorithm class passes ES384 and EVP_sha384"
+  - file: include/jwt-cpp/jwt.h
+    line: 2189
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 2189
+    algorithm: JWT-ES256
+    verdict: real
+    why: "es512 algorithm class passes ES512 and EVP_sha512"
+  - file: include/jwt-cpp/jwt.h
+    line: 2205
+    algorithm: ECDSA
+    verdict: noise
+    why: "C++ variable/constructor/base-class identifier named ecdsa"
+  - file: include/jwt-cpp/jwt.h
+    line: 2269
+    algorithm: JWT-RS256
+    verdict: real
+    why: "ps256 algorithm class passes PS256 and EVP_sha256"
+  - file: include/jwt-cpp/jwt.h
+    line: 2284
+    algorithm: JWT-RS256
+    verdict: real
+    why: "ps384 algorithm class passes PS384 and EVP_sha384"
+  - file: include/jwt-cpp/jwt.h
+    line: 2299
+    algorithm: JWT-RS256
+    verdict: real
+    why: "ps512 algorithm class passes PS512 and EVP_sha512"
+  - file: example/jwks-verify.cpp
+    line: 36
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: example/partial-claim-verifier.cpp
+    line: 7
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: example/partial-claim-verifier.cpp
+    line: 49
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: example/rsa-create.cpp
+    line: 6
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: example/rsa-verify.cpp
+    line: 6
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: tests/HelperTest.cpp
+    line: 29
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 4
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 32
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 41
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 50
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 65
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 71
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 222
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 160
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 490
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: example/es256k.cpp
+    line: 7
+    algorithm: ECDSA
+    verdict: noise
+    why: "example program"
+  - file: example/es256k.cpp
+    line: 13
+    algorithm: ECDSA
+    verdict: noise
+    why: "example program"
+  - file: example/es256k.cpp
+    line: 25
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "example program"
+  - file: example/es256k.cpp
+    line: 30
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 104
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 117
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 130
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/partial-claim-verifier.cpp
+    line: 45
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/partial-claim-verifier.cpp
+    line: 83
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/rsa-create.cpp
+    line: 42
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/rsa-verify.cpp
+    line: 28
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: tests/HelperTest.cpp
+    line: 50
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/HelperTest.cpp
+    line: 134
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/HelperTest.cpp
+    line: 168
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/HelperTest.cpp
+    line: 238
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 80
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 87
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 93
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 99
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 105
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 110
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 115
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 120
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 124
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 128
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 185
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 119
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 201
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 219
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 233
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 241
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 249
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 258
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 263
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 267
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 278
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 282
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 298
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 306
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 311
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 315
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 323
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 331
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 336
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 340
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 348
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 416
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 429
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 462
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 507
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 523
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 538
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 553
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 568
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 583
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 598
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 754
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 774
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 795
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 806
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 817
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 829
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 841
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 855
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 871
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 886
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 898
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1218
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1219
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1220
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1221
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1222
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1223
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1226
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1227
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1229
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1230
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1231
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1232
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1233
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1234
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1236
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1237
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1239
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1240
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1241
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1242
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1243
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1244
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1246
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1247
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1250
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1251
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 1252
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: example/jwks-verify.cpp
+    line: 15
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 31
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "example program"
+  - file: tests/HelperTest.cpp
+    line: 56
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/HelperTest.cpp
+    line: 71
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 11
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 33
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 43
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 46
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 70
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 72
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 118
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 128
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 142
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 166
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 175
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 217
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 227
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 881
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 918
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 74
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 138
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 272
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 273
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 288
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 289
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 446
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 478
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 764
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 764
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 785
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 785
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/HelperTest.cpp
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/HelperTest.cpp
+    line: 168
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 141
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 144
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 147
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 150
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 185
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 1400
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 357
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 362
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 366
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 909
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/TokenTest.cpp
+    line: 921
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: include/jwt-cpp/jwt.h
+    line: 179
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1563
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1567
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1569
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1570
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1597
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1599
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1616
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1962
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2146
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2147
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2163
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2164
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2180
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2181
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2197
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2198
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 145
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 147
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 988
+    algorithm: RSA
+    verdict: real
+    why: "allocates OpenSSL RSA with RSA_new() (pre-3.0 branch; same idiom as line 1250)"
+  - file: include/jwt-cpp/jwt.h
+    line: 16
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1115
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1117
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1119
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1137
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1139
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1141
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1565
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2143
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2160
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2177
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2194
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: example/es256k.cpp
+    line: 6
+    algorithm: ECDSA
+    verdict: noise
+    why: "example program"
+  - file: example/es256k.cpp
+    line: 12
+    algorithm: ECDSA
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 32
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: example/jwks-verify.cpp
+    line: 126
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: tests/HelperTest.cpp
+    line: 67
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 12
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 119
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 129
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 157
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 167
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 176
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 218
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/JwksTest.cpp
+    line: 228
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/Keys.cpp
+    line: 64
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 553
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 554
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 565
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: tests/OpenSSLErrorTest.cpp
+    line: 566
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via CMake)"
+  - file: include/jwt-cpp/jwt.h
+    line: 110
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 127
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 159
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 417
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 924
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1041
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1162
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1291
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1452
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1458
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1459
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1478
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1490
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1935
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1940
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 1941
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2101
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2102
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2116
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2117
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2131
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2132
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2262
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2263
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2277
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2278
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2292
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 2293
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 3836
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: include/jwt-cpp/jwt.h
+    line: 3909
+    algorithm: RSA
+    verdict: noise
+    why: "comment, include, comparison, or mention in jwt.h"
+  - file: example/rsa-verify.cpp
+    line: 27
+    algorithm: RSA
+    verdict: noise
+    why: "example program"
+  - file: include/jwt-cpp/jwt.h
+    line: 2205
+    algorithm: JWT-ES256
+    verdict: real
+    found_by: review
+    why: "es256k algorithm class passes ES256K (not matched by ES256/384/512 regex)"
+  - file: include/jwt-cpp/jwt.h
+    line: 2224
+    algorithm: Ed25519
+    verdict: real
+    found_by: review
+    why: "ed25519 algorithm class passes EdDSA"
+
+# Deliberately not counted:
+# - hs256/hs384/hs512: symmetric HMAC-SHA256+.
+# - jwt.h:1625,1665: generic EVP_DigestSignInit/VerifyInit helpers parameterized by caller algorithm.

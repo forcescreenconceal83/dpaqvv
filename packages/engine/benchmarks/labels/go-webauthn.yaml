@@ -1,0 +1,2048 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+repo: go-webauthn
+findings:
+  - file: protocol/attestation_fido_u2f.go
+    line: 139
+    algorithm: ECDSA
+    verdict: real
+    why: "elliptic.P256() curve check"
+  - file: protocol/attestation_fido_u2f.go
+    line: 162
+    algorithm: ECDSA
+    verdict: real
+    why: "x509.ECDSAWithSHA256 verify"
+  - file: protocol/attestation_safetynet.go
+    line: 90
+    algorithm: JWT-RS256
+    verdict: real
+    why: "jwt.SigningMethodRS256 verifier"
+  - file: protocol/const.go
+    line: 79
+    algorithm: ECDSA
+    verdict: real
+    why: "embedded root certificate (EC P-384)"
+  - file: protocol/const.go
+    line: 108
+    algorithm: RSA-Signature
+    verdict: real
+    why: "embedded root certificate (RSA-4096)"
+  - file: protocol/const.go
+    line: 139
+    algorithm: ECDSA
+    verdict: real
+    why: "embedded root certificate (EC P-384)"
+  - file: protocol/const.go
+    line: 154
+    algorithm: RSA-Signature
+    verdict: real
+    why: "embedded root certificate (RSA-4096)"
+  - file: protocol/const.go
+    line: 186
+    algorithm: RSA-Signature
+    verdict: real
+    why: "embedded root certificate (RSA-4096)"
+  - file: protocol/const.go
+    line: 217
+    algorithm: RSA-Signature
+    verdict: real
+    why: "embedded root certificate (RSA-4096)"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 191
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgRS1 -> x509.SHA1WithRSA"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 192
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgRS256 -> x509.SHA256WithRSA"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 193
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgRS384 -> x509.SHA384WithRSA"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 194
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgRS512 -> x509.SHA512WithRSA"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 195
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgPS256 -> x509.SHA256WithRSAPSS"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 196
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgPS384 -> x509.SHA384WithRSAPSS"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 197
+    algorithm: RSA-Signature
+    verdict: real
+    why: "COSE AlgPS512 -> x509.SHA512WithRSAPSS"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 198
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES256 -> x509.ECDSAWithSHA256"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 199
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES256K -> x509.ECDSAWithSHA256"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 200
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES384 -> x509.ECDSAWithSHA384"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 201
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES384 -> x509.ECDSAWithSHA384"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 202
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES512 -> x509.ECDSAWithSHA512"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 203
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES512 -> x509.ECDSAWithSHA512"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 204
+    algorithm: ECDSA
+    verdict: real
+    why: "COSE AlgES256 -> x509.ECDSAWithSHA256"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 135
+    algorithm: ECDSA
+    verdict: real
+    why: "ecdsa.Verify"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 177
+    algorithm: RSA-Signature
+    verdict: real
+    why: "rsa.VerifyPSS"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 181
+    algorithm: RSA-Signature
+    verdict: real
+    why: "rsa.VerifyPKCS1v15"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 261
+    algorithm: ECDH
+    verdict: real
+    why: "ecdh.P256() curve"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 398
+    algorithm: ECDSA
+    verdict: real
+    why: "elliptic.P521() curve"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 400
+    algorithm: ECDSA
+    verdict: real
+    why: "elliptic.P384() curve"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 402
+    algorithm: ECDSA
+    verdict: real
+    why: "elliptic.P256() curve"
+  - file: metadata/types.go
+    line: 390
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 391
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/attestation_fido_u2f.go
+    line: 57
+    algorithm: ECDSA
+    verdict: noise
+    why: "WithDetails error message string"
+  - file: protocol/attestation_fido_u2f.go
+    line: 117
+    algorithm: ECDSA
+    verdict: noise
+    why: "comparison against x509.ECDSA"
+  - file: protocol/attestation_fido_u2f.go
+    line: 118
+    algorithm: ECDSA
+    verdict: noise
+    why: "WithDetails error message string"
+  - file: protocol/attestation_fido_u2f.go
+    line: 140
+    algorithm: ECDSA
+    verdict: noise
+    why: "WithDetails error message string"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 96
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 100
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 101
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 102
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 103
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 104
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 108
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 109
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 110
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 148
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 149
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 150
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 151
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 155
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 156
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 157
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 158
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 159
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 160
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 161
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 169
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 171
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 172
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 173
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 174
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 175
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 176
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 229
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 36
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 56
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 57
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 58
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 63
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 48
+    algorithm: ECDSA
+    verdict: real
+    why: "secp256k1.S256() curve"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 55
+    algorithm: ECDSA
+    verdict: real
+    why: "secp256k1.ParsePubKey"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 87
+    algorithm: ECDSA
+    verdict: real
+    why: "secp256k1.ParsePubKey verify"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 88
+    algorithm: ECDSA
+    verdict: noise
+    why: "WithDetails error message string"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 94
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve order param, same package"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 116
+    algorithm: ECDSA
+    verdict: noise
+    why: "point format constant, same package"
+  - file: protocol/metadata.go
+    line: 289
+    algorithm: SHA-1
+    verdict: real
+    why: "sha1.Sum for RFC 5280 SKI"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 191
+    algorithm: SHA-1
+    verdict: real
+    why: "COSE AlgRS1 -> crypto.SHA1"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 205
+    algorithm: Ed25519
+    verdict: real
+    why: "COSE AlgEdDSA -> x509.PureEd25519"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 206
+    algorithm: Ed25519
+    verdict: real
+    why: "COSE AlgEdDSA -> x509.PureEd25519"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 85
+    algorithm: Ed25519
+    verdict: real
+    why: "ed25519.Verify"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 477
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 545
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 570
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1167
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1213
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1496
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1624
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1627
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 127
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 518
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 811
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 902
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 945
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 1142
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 136
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 335
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: metadata/providers/cached/provider_test.go
+    line: 540
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/providers/cached/provider_test.go
+    line: 562
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: metadata/types_test.go
+    line: 225
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/types_test.go
+    line: 243
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_androidkey_test.go
+    line: 133
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 496
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 521
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_packed_test.go
+    line: 158
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_packed_test.go
+    line: 470
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_packed_test.go
+    line: 551
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_packed_test.go
+    line: 594
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 609
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1516
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1705
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/const_test.go
+    line: 8
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/const_test.go
+    line: 27
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 670
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_test.go
+    line: 450
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 25
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 34
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 103
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 117
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 136
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 141
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 149
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 202
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 305
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 504
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 554
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 651
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 676
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 680
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 721
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 855
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/signature_test.go
+    line: 22
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/signature_test.go
+    line: 39
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 28
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 34
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 616
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 805
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 905
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 977
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 1128
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 133
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 156
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 69
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: protocol/assertion_test.go
+    line: 386
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_androidkey_test.go
+    line: 220
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 262
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 396
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 412
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_mldsa_test.go
+    line: 238
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_packed_test.go
+    line: 236
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 641
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 642
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 643
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 644
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 645
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 646
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 647
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 648
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 649
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 650
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 418
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 443
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 469
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 493
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 494
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 495
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1017
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1066
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 159
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 172
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: protocol/options_test.go
+    line: 194
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 70
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 76
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 97
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 27
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 38
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 200
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 237
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 265
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 296
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 304
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 341
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 389
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_unsupported_test.go
+    line: 59
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_unsupported_test.go
+    line: 71
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 72
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 77
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 86
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 100
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 152
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 955
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 956
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 957
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 1056
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 36
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 106
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 129
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 223
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1539
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 699
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 531
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 25
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 151
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 28
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 32
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 55
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 59
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 108
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 224
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 613
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 802
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_safetynet_test.go
+    line: 651
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 496
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: metadata/types.go
+    line: 303
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 307
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 319
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 323
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 360
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 364
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/attestation_fido_u2f.go
+    line: 40
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_fido_u2f.go
+    line: 54
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_fido_u2f.go
+    line: 92
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature.go
+    line: 16
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature.go
+    line: 42
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature.go
+    line: 47
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature.go
+    line: 56
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature_policy.go
+    line: 8
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature_policy.go
+    line: 12
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature_policy.go
+    line: 15
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature_policy.go
+    line: 47
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/utils.go
+    line: 215
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 13
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 13
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 19
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 25
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 32
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 35
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 47
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 50
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 57
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 60
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 80
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 121
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 167
+    algorithm: ECDSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 215
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 14
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 20
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 23
+    algorithm: ECDH
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 26
+    algorithm: ECDH
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/cose_elliptic_curve.go
+    line: 35
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 20
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 43
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 51
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 62
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 78
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 81
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 91
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1_unsupported.go
+    line: 10
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1_unsupported.go
+    line: 13
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 123
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 138
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 266
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 323
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation.go
+    line: 358
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation.go
+    line: 362
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_tpm.go
+    line: 120
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_tpm.go
+    line: 131
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_tpm.go
+    line: 133
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 237
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 570
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 575
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 579
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 583
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 587
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 591
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 598
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 602
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: metadata/types.go
+    line: 356
+    algorithm: SHA-1
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/attestation_fido_u2f.go
+    line: 6
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_fido_u2f.go
+    line: 138
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/signature.go
+    line: 61
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 9
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 10
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 85
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/secp256k1.go
+    line: 100
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 5
+    algorithm: ECDH
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 6
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 129
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 139
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 144
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 332
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_spec_test.go
+    line: 24
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 125
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 502
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 601
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 874
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 22
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 44
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 94
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 229
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 282
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 334
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_unsupported_test.go
+    line: 47
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 18
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 19
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 172
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 185
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 186
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 196
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 199
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 201
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 482
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 231
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_test.go
+    line: 236
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 958
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 964
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_mldsa_test.go
+    line: 15
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_mldsa_test.go
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_mldsa_test.go
+    line: 17
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 697
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 702
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 712
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 717
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 722
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 732
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 747
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 752
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 757
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 762
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 767
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 854
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 859
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 892
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 893
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 933
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 934
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 133
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 181
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 187
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/decode_test.go
+    line: 743
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/providers/cached/provider_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/providers/cached/provider_test.go
+    line: 537
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/providers/cached/provider_test.go
+    line: 559
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: metadata/types_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_androidkey_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_fido_u2f_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_packed_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 28
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1495
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1498
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1502
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1518
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1541
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1555
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1560
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 667
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 693
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_test.go
+    line: 447
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 114
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/signature_test.go
+    line: 230
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/utils_test.go
+    line: 718
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/fuzz_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/fuzz_test.go
+    line: 104
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 15
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 16
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 24
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/secp256k1_test.go
+    line: 46
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/signature_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_curve_test.go
+    line: 4
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 5
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 1133
+    algorithm: ECDH
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 6
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 22
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 23
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 192
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 215
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: webauthn/es256k_e2e_test.go
+    line: 273
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/webauthncose_test.go
+    line: 221
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: metadata/types.go
+    line: 441
+    algorithm: RSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: metadata/types.go
+    line: 444
+    algorithm: RSA
+    verdict: noise
+    why: "curve enum/name label"
+  - file: protocol/attestation.go
+    line: 258
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_androidkey_types.go
+    line: 126
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_androidkey_types.go
+    line: 129
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_androidkey_types.go
+    line: 132
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_androidkey_types.go
+    line: 135
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 166
+    algorithm: RSA
+    verdict: noise
+    why: "name/OID table duplicating lines 191-206"
+  - file: protocol/webauthncose/cose_key_type.go
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 35
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 58
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 61
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 151
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/webauthncose.go
+    line: 596
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/metadata.go
+    line: 5
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/metadata.go
+    line: 276
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/related_origins.go
+    line: 289
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/related_origins.go
+    line: 295
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/webauthncose/cose_algorithm_identifier.go
+    line: 72
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: protocol/attestation_tpm_test.go
+    line: 1334
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1344
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/webauthncose/fuzz_test.go
+    line: 148
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: protocol/attestation_tpm_test.go
+    line: 1334
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: protocol/metadata_extended_test.go
+    line: 8
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"

@@ -1,0 +1,16 @@
+{
+  "name": "quantumpatch",
+  "displayName": "QuantumPatch",
+  "version": "0.1.0",
+  "description": "Post-quantum cryptography auditing, verified remediation, PR diff review, and CycloneDX 1.6 CBOM generation powered by QuantumPatch.",
+  "author": {
+    "name": "QuantumPatch Contributors",
+    "url": "https://github.com/Abbas-coding/quantumpatch"
+  },
+  "repository": "https://github.com/Abbas-coding/quantumpatch",
+  "suggestedPrompts": [
+    "Audit this workspace for weak and quantum-vulnerable cryptography by migration wave",
+    "Review my current git diff for newly introduced weak cryptography",
+    "Generate a CycloneDX 1.6 CBOM and NIST PQC compliance summary"
+  ]
+}

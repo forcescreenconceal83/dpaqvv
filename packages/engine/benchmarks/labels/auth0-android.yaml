@@ -1,0 +1,905 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+repo: auth0-android
+findings:
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 146
+    algorithm: RSA
+    verdict: real
+    why: "Cipher decrypt with legacy PKCS1 RSA transformation"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 210
+    algorithm: RSA
+    verdict: real
+    why: "KeyPairGenerator RSA-2048 in Android KeyStore"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 340
+    algorithm: RSA
+    verdict: real
+    why: "Cipher RSA decrypt"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 434
+    algorithm: RSA
+    verdict: real
+    why: "Cipher RSA encrypt"
+  - file: auth0/src/main/java/com/auth0/android/dpop/DPoPKeyStore.kt
+    line: 37
+    algorithm: ECDSA
+    verdict: real
+    why: "KeyPairGenerator EC for DPoP"
+  - file: auth0/src/main/java/com/auth0/android/dpop/DPoPKeyStore.kt
+    line: 50
+    algorithm: ECDSA
+    verdict: noise
+    why: "secp256r1 curve param of same EC keygen at line 37"
+  - file: auth0/src/main/java/com/auth0/android/dpop/DPoPUtil.kt
+    line: 182
+    algorithm: ECDSA
+    verdict: real
+    why: "Signature SHA256withECDSA for DPoP proof"
+  - file: auth0/src/main/java/com/auth0/android/provider/AsymmetricSignatureVerifier.java
+    line: 31
+    algorithm: RSA-Signature
+    verdict: real
+    why: "Signature SHA256withRSA"
+  - file: auth0/src/main/java/com/auth0/android/dpop/DPoPUtil.kt
+    line: 58
+    algorithm: JWT-ES256
+    verdict: real
+    why: "DPoP JWT header alg ES256"
+  - file: auth0/src/main/java/com/auth0/android/dpop/DPoPUtil.kt
+    line: 150
+    algorithm: ECDSA
+    verdict: real
+    why: "DPoP JWK crv P-256"
+  - file: auth0/src/main/java/com/auth0/android/provider/AsymmetricSignatureVerifier.java
+    line: 29
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS256 ID token verifier"
+  - file: auth0/src/main/java/com/auth0/android/request/internal/JwksDeserializer.kt
+    line: 78
+    algorithm: JWT-RS256
+    verdict: real
+    why: "default JWKS RSA algorithm RS256"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 189
+    algorithm: SHA-1
+    verdict: real
+    why: "KeyProperties.DIGEST_SHA1 allowed on Android KeyStore RSA key"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 205
+    algorithm: SHA-1
+    verdict: real
+    why: "KeyProperties.DIGEST_SHA1 allowed for MGF1 on Android 15+"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 340
+    algorithm: SHA-1
+    verdict: noise
+    why: "OAEP SHA-1 already configured at line 92"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 434
+    algorithm: SHA-1
+    verdict: noise
+    why: "OAEP SHA-1 already configured at line 92"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 92
+    algorithm: SHA-1
+    verdict: real
+    why: "OAEPParameterSpec uses SHA-1 (inventory item; preimage only in OAEP)"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 190
+    algorithm: AES-ECB
+    verdict: noise
+    why: "KeyProperties.BLOCK_MODE_ECB is on an RSA keygen spec, not AES-ECB"
+  - file: auth0/src/main/java/com/auth0/android/request/internal/TLS12SocketFactory.java
+    line: 67
+    algorithm: TLS-1.2
+    verdict: real
+    why: "setEnabledProtocols pins TLSv1.2 only"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 137
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 458
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 470
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 609
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 625
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 646
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 667
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 680
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 715
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 734
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 751
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 764
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 2175
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/JwtTestUtils.java
+    line: 137
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/JwtTestUtils.java
+    line: 157
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/resources/rsa_private.pem
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/resources/rsa_public.pem
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/DPoPKeyStoreTest.kt
+    line: 79
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/Fakes.kt
+    line: 22
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/JwtTestUtils.java
+    line: 108
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/DPoPTest.kt
+    line: 408
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/DPoPUtilTest.kt
+    line: 46
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/DPoPUtilTest.kt
+    line: 48
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/Fakes.kt
+    line: 60
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/AsymmetricSignatureVerifierTest.java
+    line: 25
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/AsymmetricSignatureVerifierTest.java
+    line: 26
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/AsymmetricSignatureVerifierTest.java
+    line: 27
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/AsymmetricSignatureVerifierTest.java
+    line: 41
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/JwtTestUtils.java
+    line: 96
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1188
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1264
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1364
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1446
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1676
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1813
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1877
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 1947
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 2171
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 2236
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/WebAuthProviderTest.kt
+    line: 3006
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/AuthenticationAPIMockServer.kt
+    line: 62
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/AuthenticationAPIMockServer.kt
+    line: 66
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/AuthenticationAPIMockServer.kt
+    line: 219
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/MyAccountAPIMockServer.kt
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/MyAccountAPIMockServer.kt
+    line: 21
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/MyAccountAPIMockServer.kt
+    line: 54
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/util/MyAccountAPIMockServer.kt
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/resources/rsa_jwks.json
+    line: 8
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 191
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 231
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 274
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 609
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 625
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 646
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 667
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 680
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 715
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 734
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 751
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 764
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 192
+    algorithm: AES-ECB
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 232
+    algorithm: AES-ECB
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 275
+    algorithm: AES-ECB
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/main/java/com/auth0/android/dpop/DPoPUtil.kt
+    line: 217
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/provider/AsymmetricSignatureVerifier.java
+    line: 34
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/provider/SignatureVerifier.java
+    line: 49
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 58
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 76
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 82
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 114
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 241
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 255
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 300
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 303
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 368
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 370
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 384
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 401
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 403
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 417
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 452
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 468
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 471
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 483
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 503
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 94
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 79
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 80
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 85
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 165
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 367
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 388
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 408
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 618
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 641
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 709
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 728
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 772
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 792
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1705
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1724
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1757
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1986
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 2067
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 2107
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/dpop/Fakes.kt
+    line: 25
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/provider/JwtTestUtils.java
+    line: 106
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/main/java/com/auth0/android/authentication/AuthenticationAPIClient.kt
+    line: 965
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 49
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 61
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 63
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 126
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 129
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 135
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 152
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 155
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 227
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 230
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 246
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 267
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 290
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 320
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 328
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 334
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 347
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 355
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 361
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 362
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 389
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 390
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 422
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 428
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 457
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 458
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 540
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 543
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 571
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 676
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 712
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 716
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 862
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 870
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/SecureCredentialsManager.kt
+    line: 32
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/provider/AsymmetricSignatureVerifier.java
+    line: 26
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 88
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 89
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 194
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 196
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 198
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 200
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/main/java/com/auth0/android/authentication/storage/CryptoUtil.java
+    line: 348
+    algorithm: SHA-1
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 160
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 413
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 577
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 687
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1459
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1778
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1847
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 2142
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 2159
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: auth0/src/test/java/com/auth0/android/authentication/storage/CryptoUtilTest.java
+    line: 1847
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file"
+
+# Not counted: AlgorithmHelper.java uses SHA-256 and SecureRandom; CryptoUtil.java AES uses AES/GCM/NOPADDING with a 256-bit key.

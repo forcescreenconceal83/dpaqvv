@@ -1,0 +1,2760 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+repo: java-jwt
+findings:
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 32
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS256 JWS factory"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 32
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA256withRSA signer config"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 68
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS384 JWS factory"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 68
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA384withRSA signer config"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 104
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS512 JWS factory"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 104
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA512withRSA signer config"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 143
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS256 JWS factory (RSASSA-PSS)"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 183
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS384 JWS factory (RSASSA-PSS)"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 223
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS512 JWS factory (RSASSA-PSS)"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 339
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA256withECDSA signer config"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 339
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES256 JWS factory"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 375
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA384withECDSA signer config"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 375
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES384 JWS factory"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 411
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA512withECDSA signer config"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 411
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES512 JWS factory"
+  - file: lib/src/test/resources/rsa-private.pem
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/rsa-public.pem
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/rsa-public_invalid.pem
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 109
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 118
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 127
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 147
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 157
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTCreatorTest.java
+    line: 199
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTCreatorTest.java
+    line: 216
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTCreatorTest.java
+    line: 232
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTCreatorTest.java
+    line: 249
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 83
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 135
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 147
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 170
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 181
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 192
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 430
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 439
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 446
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 455
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 462
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 471
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 478
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 487
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 494
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 503
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 510
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 519
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 80
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 87
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 95
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 103
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 110
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 118
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 126
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 133
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 141
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 218
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 225
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 233
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 241
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 248
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 256
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 264
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 271
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 279
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 345
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 356
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 368
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 379
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 390
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 401
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 413
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 424
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 435
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 446
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 458
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 469
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 549
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 560
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 572
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 583
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 594
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 605
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 617
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 628
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 639
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 650
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 662
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 673
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 67
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 80
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 87
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 99
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 109
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 122
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 131
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 142
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 157
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 170
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 184
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 192
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 205
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 212
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 224
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 234
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 247
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 256
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 267
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 282
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 295
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 309
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 317
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 330
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 337
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 349
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 359
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 372
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 381
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 392
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 407
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 420
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 434
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 530
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 548
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 549
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 558
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 574
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 591
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 602
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 608
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 609
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 618
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 632
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 649
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 660
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 666
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 667
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 677
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 693
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 710
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 721
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 800
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 810
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 823
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 834
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 846
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 856
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 868
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 880
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 892
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 917
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 942
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 967
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 992
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1017
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1172
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1212
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1226
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1227
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1228
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1244
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1245
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1246
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1259
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1272
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1286
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1298
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1312
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1324
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1330
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1342
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1349
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 84
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 97
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 104
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 116
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 126
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 148
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 159
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 174
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 187
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 201
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 209
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 222
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 229
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 241
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 251
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 264
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 273
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 284
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 299
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 312
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 326
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 334
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 347
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 354
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 366
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 376
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 389
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 398
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 409
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 424
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 437
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 451
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 548
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 549
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 558
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 572
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 589
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 600
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 606
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 607
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 616
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 630
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 647
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 658
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 664
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 665
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 675
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 690
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 706
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 717
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 796
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 806
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 819
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 830
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 842
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 852
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 864
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 876
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 888
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 913
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 938
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 963
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 988
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 1013
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 42
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 49
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 59
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 72
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 81
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 92
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 99
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 106
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 116
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 129
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 138
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 149
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 163
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 173
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 186
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 195
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 206
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 273
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 274
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 286
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 303
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 320
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 331
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 337
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 338
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 350
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 367
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 384
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 395
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 401
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 402
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 414
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 431
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 448
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 459
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 538
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 566
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 576
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec256-key-pair.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec256-key-private.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec256-key-public-invalid.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec256-key-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec384-key-pair.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec384-key-private.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec384-key-public-invalid.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec384-key-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec512-key-pair.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec512-key-private.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec512-key-public-invalid.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/resources/ec512-key-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 435
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 451
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 467
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 483
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 499
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 515
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 349
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 350
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 360
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 361
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 372
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 373
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 383
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 384
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 394
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 395
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 405
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 406
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 417
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 418
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 428
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 429
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 439
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 440
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 450
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 451
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 462
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 463
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 473
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 474
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 486
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 497
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 509
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 520
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 532
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 543
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 553
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 554
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 564
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 565
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 576
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 577
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 587
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 588
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 598
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 599
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 609
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 610
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 621
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 622
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 632
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 633
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 643
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 644
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 654
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 655
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 666
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 667
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 677
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java
+    line: 678
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 74
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 94
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 116
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 129
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 138
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 149
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 164
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 177
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 199
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 219
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 241
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 254
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 263
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 274
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 289
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 302
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 324
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 344
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 366
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 379
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 388
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 399
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 414
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 427
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 441
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 453
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 453
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 585
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 598
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 643
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 656
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 704
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 717
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 1206
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 91
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 111
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 133
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 146
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 155
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 166
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 181
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 194
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 216
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 236
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 258
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 271
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 280
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 291
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 306
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 319
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 341
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 361
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 383
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 396
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 405
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 416
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 431
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 444
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 458
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 470
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 470
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 583
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 596
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 641
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 654
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 700
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 713
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 66
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 79
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 88
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 123
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 136
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 145
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 180
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 193
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 202
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 314
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 327
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 378
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 391
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 442
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 455
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 560
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 25
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 25
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 36
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 36
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 48
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 48
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 61
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 61
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 72
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 72
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 84
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 84
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 97
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 97
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 108
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 108
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 120
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 120
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 133
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 147
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 173
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 187
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 200
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 213
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 227
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 240
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 332
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 332
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 343
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 343
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 355
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 355
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 368
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 368
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 379
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 379
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 391
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 391
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 404
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 404
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 415
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 415
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 427
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java
+    line: 427
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 57
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java
+    line: 59
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 59
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/ECDSABouncyCastleProviderTests.java
+    line: 62
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTCreatorTest.java
+    line: 193
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTCreatorTest.java
+    line: 209
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 82
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 134
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 146
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 157
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 56
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 113
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 170
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 299
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 300
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 363
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 364
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 427
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 428
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 535
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 536
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 60
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 61
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 71
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 72
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 83
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 84
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 95
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 96
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 107
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 108
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 126
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 129
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 138
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 141
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 150
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 153
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 170
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAPSSAlgorithmTest.java
+    line: 171
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/main/java/com/auth0/jwt/algorithms/RSAAlgorithm.java
+    line: 17
+    algorithm: RSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/main/java/com/auth0/jwt/interfaces/RSAKeyProvider.java
+    line: 7
+    algorithm: RSA
+    verdict: noise
+    why: "comment/Javadoc or type-name mention"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 109
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 118
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/ConcurrentVerifyTest.java
+    line: 127
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 430
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 439
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 446
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 455
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 462
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/JWTTest.java
+    line: 471
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 42
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 49
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 81
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 92
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 99
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 106
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 138
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 149
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 156
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 163
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 195
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 206
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 273
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 274
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 286
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 331
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 337
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 338
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 350
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 395
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 401
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 402
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 414
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 459
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java
+    line: 576
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+
+# Not counted separately: CryptoHelper.java calls Signature.getInstance(alg) dynamically using Algorithm.java definitions.

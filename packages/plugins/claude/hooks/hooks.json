@@ -1,0 +1,16 @@
+{
+  "description": "Optional post-edit QuantumPatch cryptographic scan hook for Claude Code (off by default; set QUANTUMPATCH_POST_EDIT_HOOK=1 to enable).",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/post_edit_scan.py\" --agent claude"
+          }
+        ]
+      }
+    ]
+  }
+}

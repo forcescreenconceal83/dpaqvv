@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "quantumpatch": {
+      "command": "quantumpatch-mcp",
+      "args": []
+    }
+  }
+}

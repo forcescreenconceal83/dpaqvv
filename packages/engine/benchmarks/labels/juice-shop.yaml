@@ -1,0 +1,109 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+repo: juice-shop
+# Labelled 2026-12-19 by reading each hit, then searching the product code (server, Angular
+# frontend, scripts) for crypto the scanner missed (found_by: review). Rules: see ../README.md.
+findings:
+  # ---- product code
+  - file: lib/insecurity.ts
+    line: 21
+    algorithm: RSA
+    verdict: real
+    why: hard-coded RSA private key that signs every login token
+
+  - file: lib/insecurity.ts
+    line: 41
+    algorithm: MD5
+    verdict: real
+    why: hash() is MD5 and stores user passwords
+
+  - file: lib/insecurity.ts
+    line: 53
+    algorithm: Weak-PRNG
+    verdict: real
+    why: a JWT secret made from Math.random(), which is predictable
+
+  - file: lib/insecurity.ts
+    line: 54
+    algorithm: JWT-RS256
+    verdict: real
+    why: login tokens are signed with RS256 (RSA signatures, quantum-vulnerable)
+
+  - file: scripts/package.mjs
+    line: 122
+    algorithm: MD5
+    verdict: real
+    why: release archives get MD5 checksums (collision-prone for integrity)
+
+  - file: scripts/package.mjs
+    line: 116
+    algorithm: MD5
+    verdict: noise
+    why: the word MD5 in a comment
+
+  - file: routes/verify.ts
+    line: 94
+    algorithm: JWT-RS256
+    verdict: noise
+    why: the string 'RS256' is compared with a token header to detect a solved challenge; the RS256 use is insecurity.ts:54
+
+  - file: lib/utils.ts
+    line: 83
+    algorithm: SHA-1
+    verdict: noise
+    why: HMAC-SHA1 for CTF flags; SHA-1 collisions don't break HMAC, which is still considered secure
+
+  # ---- tests (fixtures for passkey and JWT challenges; not shipped)
+  - {file: test/api/helpers/passkey.ts, line: 60, algorithm: ECDSA, verdict: noise, why: P-256 key for a passkey test fixture}
+  - {file: test/api/helpers/passkey.ts, line: 60, algorithm: ECDH, verdict: noise, why: createECDH used to derive a test key}
+  - {file: test/api/helpers/passkey.ts, line: 61, algorithm: ECDH, verdict: noise, why: test fixture}
+  - {file: test/api/helpers/passkey.ts, line: 62, algorithm: ECDH, verdict: noise, why: test fixture}
+  - {file: test/api/helpers/passkey.ts, line: 65, algorithm: ECDSA, verdict: noise, why: test fixture}
+  - {file: test/api/helpers/passkey.ts, line: 66, algorithm: ECDH, verdict: noise, why: test fixture}
+  - {file: test/api/helpers/passkey.ts, line: 114, algorithm: ECDSA, verdict: noise, why: test fixture}
+  - {file: test/api/helpers/passkey.ts, line: 136, algorithm: ECDSA, verdict: noise, why: test fixture}
+  - {file: test/api/passkey.test.ts, line: 382, algorithm: ECDSA, verdict: noise, why: test signs with a throwaway key}
+  - {file: test/cypress/e2e/forgedJwt.spec.ts, line: 16, algorithm: RSA, verdict: noise, why: the word RSA in a test}
+  - {file: test/server/verify.unit.test.ts, line: 307, algorithm: RSA, verdict: noise, why: the word RSA in a test}
+  - {file: test/server/verify.unit.test.ts, line: 315, algorithm: RSA, verdict: noise, why: the word RSA in a test}
+  - {file: test/server/verify.unit.test.ts, line: 323, algorithm: RSA, verdict: noise, why: the word RSA in a test}
+  - {file: test/api/feedback.test.ts, line: 82, algorithm: MD5, verdict: noise, why: the word MD5 in test data}
+  - {file: test/server/insecurity.unit.test.ts, line: 192, algorithm: MD5, verdict: noise, why: the word MD5 in a test name}
+
+  # ---- missed by the scanner
+  - file: encryptionkeys/jwt.pub
+    line: 1
+    algorithm: RSA
+    verdict: real
+    found_by: review
+    why: RSA-1024 public key that verifies every login token (.pub files weren't scanned until the key parser)
+
+  - file: routes/passkey.ts
+    line: 38
+    algorithm: ECDSA
+    verdict: real
+    found_by: review
+    why: passkeys accept ES256 (ECDSA P-256) via supportedAlgorithmIDs (COSE algorithm IDs weren't recognised until the cose.* rules)
+
+  - file: routes/passkey.ts
+    line: 38
+    algorithm: Ed25519
+    verdict: real
+    why: passkeys also accept EdDSA (Ed25519), also quantum-vulnerable
+
+  - file: routes/passkey.ts
+    line: 38
+    algorithm: RSA-Signature
+    verdict: real
+    why: passkeys also accept RS256 (RSA signatures)
+
+  # Not counted: Math.random in routes/captcha.ts (puzzle numbers, not secrets) and in frontend UI code;
+  # hashids (ID obfuscation, not cryptography); HS256 ceremony tokens with a crypto.randomBytes secret (fine).
+  # data/static/codefixes/ holds deliberately vulnerable challenge snippets and isn't product code.
+
+  # ---- likely noise found after the XML-DSig/curve/signature rules (each group checked)
+  - {file: "test/api/helpers/passkey.ts", line: 116, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/api/passkey.test.ts", line: 382, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+
+  # ---- Terraform IaC challenge (discovered once .tf files were scanned)
+  - {file: "infrastructure/terraform/networking.tf", line: 171, algorithm: RSA, verdict: real, why: "hard-coded RSA-1024 private key in aws_iam_server_certificate (iacLeakedKeyChallenge)"}
+  - {file: "terraform/networking.tf", line: 171, algorithm: RSA, verdict: real, why: "hard-coded RSA-1024 private key in aws_iam_server_certificate (iacLeakedKeyChallenge)"}

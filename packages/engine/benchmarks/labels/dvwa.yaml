@@ -1,0 +1,197 @@
+repo: dvwa
+findings:
+  - file: dvwa/includes/DBMS/MySQL.php
+    line: 55
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/MySQL.php
+    line: 56
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/MySQL.php
+    line: 57
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/MySQL.php
+    line: 58
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/MySQL.php
+    line: 59
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/PGSQL.php
+    line: 61
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/PGSQL.php
+    line: 62
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/PGSQL.php
+    line: 63
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/PGSQL.php
+    line: 64
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/DBMS/PGSQL.php
+    line: 65
+    algorithm: MD5
+    verdict: real
+    why: "hashes seeded user passwords with SQL MD5()"
+  - file: dvwa/includes/dvwaPage.inc.php
+    line: 651
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: login.php
+    line: 27
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/brute/source/high.php
+    line: 16
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/brute/source/impossible.php
+    line: 16
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/brute/source/low.php
+    line: 9
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/brute/source/medium.php
+    line: 11
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/captcha/source/high.php
+    line: 27
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/captcha/source/impossible.php
+    line: 14
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/captcha/source/impossible.php
+    line: 19
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/captcha/source/impossible.php
+    line: 24
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/captcha/source/low.php
+    line: 57
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/captcha/source/medium.php
+    line: 65
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/csrf/source/high.php
+    line: 39
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/csrf/source/impossible.php
+    line: 15
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/csrf/source/impossible.php
+    line: 29
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/csrf/source/low.php
+    line: 12
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/csrf/source/medium.php
+    line: 14
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/javascript/index.php
+    line: 43
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/javascript/source/low.php
+    line: 18
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/weak_id/source/high.php
+    line: 10
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/cryptography/source/ecb_attack.php
+    line: 3
+    algorithm: AES-ECB
+    verdict: real
+    why: "openssl_encrypt/decrypt using aes-128-ecb"
+  - file: vulnerabilities/cryptography/source/ecb_attack.php
+    line: 10
+    algorithm: AES-ECB
+    verdict: real
+    why: "openssl_encrypt/decrypt using aes-128-ecb"
+  - file: vulnerabilities/cryptography/source/medium.php
+    line: 3
+    algorithm: AES-ECB
+    verdict: real
+    why: "openssl_encrypt/decrypt using aes-128-ecb"
+  - file: vulnerabilities/api/src/Token.php
+    line: 9
+    algorithm: AES-128
+    verdict: real
+    why: "AES-128 cipher configuration"
+  - file: vulnerabilities/cryptography/source/token_library_high.php
+    line: 4
+    algorithm: AES-128
+    verdict: real
+    why: "AES-128 cipher configuration"
+  - file: vulnerabilities/csrf/test_credentials.php
+    line: 19
+    algorithm: MD5
+    verdict: real
+    why: "hashes password, session token, or input with md5()"
+  - file: vulnerabilities/javascript/source/low.php
+    line: 6
+    algorithm: MD5
+    verdict: noise
+    why: "comment inside embedded JS heredoc"
+  - file: vulnerabilities/javascript/source/low.php
+    line: 7
+    algorithm: MD5
+    verdict: noise
+    why: "comment inside embedded JS heredoc"
+
+# Deliberately not counted:
+# - vulnerabilities/cryptography/source/token_library_impossible.php: uses aes-256-gcm + openssl_random_pseudo_bytes.
+# - vulnerabilities/weak_id/source/impossible.php: uses random_bytes(20).
+# - vulnerabilities/api/src/Order.php:34: mt_rand(50,100) generates a demo order ID, not a secret.

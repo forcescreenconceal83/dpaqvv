@@ -1,0 +1,50 @@
+repo: railsgoat
+findings:
+  - file: app/controllers/password_resets_controller.rb
+    line: 48
+    algorithm: MD5
+    verdict: real
+    why: "hashes email with Digest::MD5.hexdigest for password reset token"
+  - file: app/controllers/password_resets_controller.rb
+    line: 57
+    algorithm: MD5
+    verdict: real
+    why: "hashes user email with Digest::MD5.hexdigest for password reset verification"
+  - file: app/models/user.rb
+    line: 45
+    algorithm: MD5
+    verdict: real
+    why: "verifies user password against Digest::MD5.hexdigest(password)"
+  - file: app/models/user.rb
+    line: 55
+    algorithm: MD5
+    verdict: real
+    why: "hashes stored user password with Digest::MD5.hexdigest"
+  - file: app/controllers/api/v1/users_controller.rb
+    line: 42
+    algorithm: SHA-1
+    verdict: real
+    why: "derives API access token with OpenSSL::Digest::SHA1.hexdigest"
+  - file: spec/vulnerabilities/password_hashing_spec.rb
+    line: 19
+    algorithm: MD5
+    verdict: noise
+    why: "RSpec test file"
+  - file: spec/vulnerabilities/password_hashing_spec.rb
+    line: 22
+    algorithm: MD5
+    verdict: noise
+    why: "RSpec test file"
+  - file: spec/vulnerabilities/password_hashing_spec.rb
+    line: 18
+    algorithm: MD5
+    verdict: noise
+    why: "RSpec test file comment"
+  - file: spec/vulnerabilities/password_hashing_spec.rb
+    line: 21
+    algorithm: MD5
+    verdict: noise
+    why: "RSpec test file comment"
+
+# Deliberately not counted:
+# - app/models/work_info.rb:13,22,40: OpenSSL::Cipher.new("aes-256-cbc") uses 256-bit AES.

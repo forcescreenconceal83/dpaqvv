@@ -1,0 +1,217 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+
+/*
+ * QuantumPatch palette — tied to the subject:
+ *  Brass    #e8a948  legacy/classical crypto, warmth, primary action
+ *  Lattice  #9db4ff  post-quantum (lattice-based ML-KEM / ML-DSA)
+ *  Breach   #ff5a6e  vulnerable / Shor-broken
+ *  Seaglass #7ee0c3  verified / fixed / quantum-safe
+ *  Signal   #46c8ff  primary action (shared with the landing)
+ *  Abyss    #0a0e17  ground
+ *  Vellum   #e6e8ee  text
+ */
+@theme {
+  --color-brass: #e8a948;
+  --color-lattice: #9db4ff;
+  --color-breach: #ff5a6e;
+  --color-seaglass: #7ee0c3;
+  --color-signal: #46c8ff;
+  --color-abyss: #0a0e17;
+  --color-abyss-2: #111725;
+  --color-abyss-3: #1a2233;
+  --color-vellum: #e6e8ee;
+  --color-mist: #8b93a7;
+
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dots), var(--font-text), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* Doto with fully round dots so numerals read as lattice points. */
+.font-display {
+  font-variation-settings: "ROND" 100;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-abyss);
+  color: var(--color-vellum);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-lattice) 35%, transparent);
+}
+
+/* ---------- App surfaces ---------- */
+
+/* Faint lattice dot grid: the post-quantum motif, kept quiet. */
+.qp-lattice-ground {
+  background-color: var(--color-abyss);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-lattice) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.qp-code pre.shiki {
+  background: transparent !important;
+  padding: 0.75rem 0;
+}
+.qp-code .line {
+  display: inline-block;
+  width: 100%;
+  padding: 0 1rem;
+}
+.qp-code .line::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 3ch;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: color-mix(in srgb, var(--color-mist) 55%, transparent);
+}
+.qp-code .line.qp-hl {
+  background: color-mix(in srgb, var(--color-breach) 12%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-breach);
+}
+
+/* diff2html, re-skinned onto our palette */
+.qp-diff .d2h-wrapper {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.qp-diff .d2h-file-wrapper {
+  border: 1px solid var(--color-abyss-3);
+  border-radius: 6px;
+  margin: 0;
+  background: var(--color-abyss);
+}
+.qp-diff .d2h-file-header {
+  background: var(--color-abyss-2);
+  border-bottom: 1px solid var(--color-abyss-3);
+  color: var(--color-mist);
+  padding: 6px 10px;
+  height: auto;
+}
+.qp-diff .d2h-file-name {
+  color: var(--color-vellum);
+}
+.qp-diff .d2h-tag {
+  display: none;
+}
+.qp-diff .d2h-code-side-linenumber,
+.qp-diff .d2h-code-linenumber {
+  background: var(--color-abyss-2);
+  border-color: var(--color-abyss-3);
+  color: color-mix(in srgb, var(--color-mist) 70%, transparent);
+}
+.qp-diff .d2h-code-side-line,
+.qp-diff .d2h-code-line {
+  color: var(--color-vellum);
+}
+.qp-diff .d2h-del,
+.qp-diff .d2h-del .d2h-code-side-linenumber {
+  background: color-mix(in srgb, var(--color-breach) 13%, var(--color-abyss));
+  border-color: color-mix(in srgb, var(--color-breach) 25%, transparent);
+}
+.qp-diff .d2h-ins,
+.qp-diff .d2h-ins .d2h-code-side-linenumber {
+  background: color-mix(in srgb, var(--color-seaglass) 11%, var(--color-abyss));
+  border-color: color-mix(in srgb, var(--color-seaglass) 22%, transparent);
+}
+.qp-diff del {
+  background: color-mix(in srgb, var(--color-breach) 35%, transparent);
+  text-decoration: none;
+}
+.qp-diff ins {
+  background: color-mix(in srgb, var(--color-seaglass) 30%, transparent);
+  text-decoration: none;
+}
+.qp-diff .d2h-info {
+  background: var(--color-abyss-2);
+  color: var(--color-lattice);
+  border-color: var(--color-abyss-3);
+}
+.qp-diff .d2h-emptyplaceholder,
+.qp-diff .d2h-code-side-emptyplaceholder {
+  background: var(--color-abyss-2);
+  border-color: var(--color-abyss-3);
+}
+
+@keyframes qp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes qp-slide {
+  from { transform: translateX(48px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes qp-pop {
+  from { transform: translate(-50%, -48%) scale(0.98); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Thin scrollbars inside panels */
+.qp-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-abyss-3) transparent;
+}
+
+/* Tactile range slider for the HNDL shelf-life simulator */
+.qp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-abyss-3);
+  outline: none;
+  cursor: pointer;
+}
+.qp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-lattice);
+  border: 2px solid var(--color-abyss);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-lattice) 25%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.qp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-lattice) 35%, transparent);
+}
+.qp-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-lattice);
+  border: 2px solid var(--color-abyss);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-lattice) 25%, transparent);
+}
+
+.qp-card-interactive {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.qp-card-interactive:hover {
+  border-color: color-mix(in srgb, var(--color-lattice) 45%, var(--color-abyss-3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

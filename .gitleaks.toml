@@ -1,0 +1,28 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+title = "QuantumPatch Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic PQC scanner key fixtures and detection-rule PEM header patterns"
+paths = [
+  '''^packages/engine/tests/fixtures/keys/''',
+  '''^packages/engine/tests/test_recall_rules\.py$''',
+  '''^packages/engine/quantumpatch_engine/scanner/rules\.py$''',
+]
+
+[[allowlists]]
+description = "Documented synthetic test-only placeholder keys in test configs/fixtures (condition=AND ensures real keys in these files are still flagged)"
+condition = "AND"
+paths = [
+  '''^backend/tests/conftest\.py$''',
+  '''^backend/tests/test_byok\.py$''',
+  '''^frontend/playwright\.config\.ts$''',
+  '''^frontend/e2e/ai-providers\.spec\.ts$''',
+]
+regexes = [
+  '''test-secret-key-0123456789abcdef0123456789''',
+  '''sk-(?:test|e2e)-0123456789abcdef(?:WXYZ|QRST)''',
+  '''ZTJlLW9ubHktbWFzdGVyLWtleS0wMTIzNDU2Nzg5YWI=''',
+]

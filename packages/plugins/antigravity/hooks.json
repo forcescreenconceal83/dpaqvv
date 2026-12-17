@@ -1,0 +1,17 @@
+{
+  "quantumpatch-post-edit": {
+    "enabled": false,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/post_edit_scan.py --agent antigravity",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+QuantumPatch is licensed per directory. Each directory listed below contains
+the full text of its license in its own LICENSE file.
+
+  Apache License 2.0 (SPDX: Apache-2.0)
+    packages/engine/     Core scanning, scoring, CBOM, SARIF, TLS and remediation engine
+    packages/cli/        `quantumpatch` command-line tool
+    packages/mcp/        MCP server
+    integrations/        GitHub Action and GitLab CI templates
+
+  GNU Affero General Public License v3.0 only (SPDX: AGPL-3.0-only)
+    backend/             Self-hostable API server and worker
+    frontend/            Web application
+
+Files outside these directories (repository tooling, CI configuration and
+documentation at the root) are licensed under the Apache License 2.0.
+
+Unless you explicitly state otherwise, any contribution you submit to a
+directory is licensed under that directory's license.

@@ -1,0 +1,296 @@
+repo: openid-client
+# Labelled 2026-12-19, held out while the JS/TS analyzer was written: labelled after the analyzer was
+# frozen, by reading each hit and searching src/ for crypto the scanner missed. Rules: see ../README.md.
+# The library is src/; tap/ (node-tap tests), conformance/ (the OpenID conformance-suite runner), tools/
+# and examples/ don't ship.
+findings:
+  - file: conformance/config.ts
+    line: 24
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "the conformance-suite runner's config, not shipped"
+
+  - file: src/index.ts
+    line: 1044
+    algorithm: JWT-ES256
+    verdict: real
+    why: "DPoP key pairs default to ES256 (ECDSA P-256)"
+
+  - file: src/index.ts
+    line: 1487
+    algorithm: ECDH
+    verdict: real
+    why: "ECDH-ES is an accepted JWE key management algorithm for decryption"
+
+  - file: src/index.ts
+    line: 1488
+    algorithm: ECDH
+    verdict: real
+    why: "ECDH-ES+A128KW accepted for JWE decryption"
+
+  - file: src/index.ts
+    line: 1489
+    algorithm: ECDH
+    verdict: real
+    why: "ECDH-ES+A192KW accepted for JWE decryption"
+
+  - file: src/index.ts
+    line: 1490
+    algorithm: ECDH
+    verdict: real
+    why: "ECDH-ES+A256KW accepted for JWE decryption"
+
+  - file: src/index.ts
+    line: 1607
+    algorithm: RSA
+    verdict: real
+    why: "RSA-OAEP decryption keys are accepted for encrypted responses (found only as a mention)"
+
+  - file: src/index.ts
+    line: 1629
+    algorithm: ECDH
+    verdict: noise
+    why: "an error message (throw CodedTypeError('...'), a factory without new)"
+
+  - file: src/index.ts
+    line: 1629
+    algorithm: ECDSA
+    verdict: noise
+    why: "an error message"
+
+  - file: src/index.ts
+    line: 1639
+    algorithm: ECDH
+    verdict: noise
+    why: "an error message"
+
+  - file: tap/end2end-ciba.ts
+    line: 11
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end-ciba.ts
+    line: 37
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end-client-credentials.ts
+    line: 20
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end-client-credentials.ts
+    line: 63
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end-device-code.ts
+    line: 11
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end-device-code.ts
+    line: 37
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end.ts
+    line: 19
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/end2end.ts
+    line: 104
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap end-to-end test"
+
+  - file: tap/helper.ts
+    line: 25
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap test helper"
+
+  - file: tap/helper.ts
+    line: 39
+    algorithm: ECDSA
+    verdict: noise
+    why: "node-tap test helper"
+
+  - file: tap/helper.ts
+    line: 39
+    algorithm: Weak-PRNG
+    verdict: noise
+    why: "node-tap test helper picks a random key type"
+
+  - file: tap/helper.ts
+    line: 55
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test helper"
+
+  - file: tap/helper.ts
+    line: 56
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test helper"
+
+  - file: tap/helper.ts
+    line: 57
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test helper"
+
+  - file: tap/helper.ts
+    line: 58
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test helper"
+
+  - file: tap/server.mjs
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tap/server.mjs
+    line: 20
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tap/server.mjs
+    line: 28
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tap/server.mjs
+    line: 29
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tap/server.mjs
+    line: 30
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tap/server.mjs
+    line: 31
+    algorithm: ECDH
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tap/server.mjs
+    line: 70
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "node-tap test server"
+
+  - file: tools/test-dist.js
+    line: 172
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "a script that tests the built package"
+
+  - file: tools/test-dist.js
+    line: 178
+    algorithm: ECDSA
+    verdict: noise
+    why: "a script that tests the built package"
+
+  - file: tools/test-dist.js
+    line: 198
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "a script that tests the built package"
+
+  # ---- likely noise: tests, fixtures, comments and mentions (each checked)
+  - {file: 'conformance/config.ts', line: 145, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'conformance/config.ts', line: 212, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'conformance/runner.ts', line: 382, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1379, algorithm: ECDH, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1380, algorithm: RSA, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1481, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1485, algorithm: ECDH, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1521, algorithm: ECDH, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1522, algorithm: ECDH, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1523, algorithm: ECDH, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1524, algorithm: ECDH, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1525, algorithm: RSA, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1526, algorithm: RSA, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1527, algorithm: RSA, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1528, algorithm: RSA, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1531, algorithm: ECDH, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1531, algorithm: ECDSA, verdict: noise, why: "in a comment"}
+  - {file: 'src/index.ts', line: 1603, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1622, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1622, algorithm: SHA-1, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1627, algorithm: ECDSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1791, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1792, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1795, algorithm: ECDH, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1796, algorithm: ECDH, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'src/index.ts', line: 1800, algorithm: ECDH, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/helper.ts', line: 43, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/helper.ts', line: 44, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/helper.ts', line: 51, algorithm: ECDSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/server.mjs', line: 24, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/server.mjs', line: 25, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/server.mjs', line: 26, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'tap/server.mjs', line: 27, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'test/dcr.test.ts', line: 10, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/dcr.test.ts', line: 77, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/dcr.test.ts', line: 140, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 7, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 8, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 20, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 21, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 22, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 23, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 44, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 55, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 402, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 487, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decrypted-responses.test.ts', line: 489, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 29, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 30, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 32, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 42, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 49, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 58, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 88, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 90, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 93, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 93, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 96, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 102, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 102, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 108, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 119, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/decryption.test.ts', line: 126, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/generic-grant.test.ts', line: 196, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/generic-grant.test.ts', line: 219, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/generic-grant.test.ts', line: 233, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/generic-grant.test.ts', line: 270, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/issue-707.test.ts', line: 13, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/issue-707.test.ts', line: 42, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/issue-707.test.ts', line: 76, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/passport.test.ts', line: 1296, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/passport.test.ts', line: 1342, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/polling.test.ts', line: 96, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/polling.test.ts', line: 147, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/protected-resource.test.ts', line: 13, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+
+# Not counted separately: compactDecrypt (src/index.ts:1859) decrypts with the RSA-OAEP / ECDH-ES keys
+  # labelled above. RSA-OAEP with SHA-1 (src/index.ts:1603) isn't a weak-hash use: OAEP's security
+  # doesn't rest on collision resistance.

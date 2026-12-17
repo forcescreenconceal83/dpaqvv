@@ -1,0 +1,499 @@
+repo: webgoat
+findings:
+  - file: src/main/java/org/owasp/webgoat/lessons/audienceconfusion/MiniIdp.java
+    line: 45
+    algorithm: RSA
+    verdict: real
+    why: "Nimbus RSAKeyGenerator(2048)"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java
+    line: 39
+    algorithm: RSA
+    verdict: real
+    why: "KeyPairGenerator RSA"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java
+    line: 144
+    algorithm: RSA
+    verdict: real
+    why: "KeyFactory RSA"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 303
+    algorithm: RSA
+    verdict: real
+    why: "KeyFactory RSA for COSE key"
+  - file: src/main/java/org/owasp/webgoat/lessons/audienceconfusion/MiniIdp.java
+    line: 70
+    algorithm: JWT-RS256
+    verdict: real
+    why: "JWSAlgorithm.RS256 header"
+  - file: src/main/java/org/owasp/webgoat/lessons/audienceconfusion/MiniIdp.java
+    line: 71
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "same JWT signing op as line 70"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java
+    line: 67
+    algorithm: RSA-Signature
+    verdict: real
+    why: "Signature SHA256withRSA"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java
+    line: 96
+    algorithm: RSA-Signature
+    verdict: real
+    why: "Signature SHA256withRSA verify"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java
+    line: 39
+    algorithm: MD5
+    verdict: real
+    why: "MessageDigest MD5"
+  - file: src/main/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderJKUEndpoint.java
+    line: 59
+    algorithm: JWT-RS256
+    verdict: real
+    why: "Algorithm.RSA256 verifier"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java
+    line: 48
+    algorithm: ECDSA
+    verdict: real
+    why: "KeyPairGenerator EC"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java
+    line: 49
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve param of keygen on line 48"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java
+    line: 165
+    algorithm: ECDSA
+    verdict: real
+    why: "Signature SHA256withECDSA"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 287
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve param of KeyFactory on line 290"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 290
+    algorithm: ECDSA
+    verdict: real
+    why: "KeyFactory EC for COSE key"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 37
+    algorithm: MD5
+    verdict: real
+    why: "pure-Java MD5 implementation entry point"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 103
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 116
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 130
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 148
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 198
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 212
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 227
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 242
+    algorithm: MD5
+    verdict: noise
+    why: "internal new MD5() inside MD5 implementation class"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 327
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA256withECDSA verifier mapping"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 333
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA256withRSA verifier mapping"
+  - file: src/main/resources/lessons/jwt/images/jwks.json
+    line: 7
+    algorithm: JWT-RS256
+    verdict: real
+    why: "embedded RSA RS256 JWK"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 298
+    algorithm: Ed25519
+    verdict: real
+    why: "KeyFactory Ed25519 for COSE key"
+  - file: src/main/java/org/owasp/webgoat/lessons/passwordstorage/PasswordStorageService.java
+    line: 142
+    algorithm: Weak-KDF
+    verdict: real
+    why: "SHA-256 fast hash over password"
+  - file: src/main/java/org/owasp/webgoat/lessons/httpbasics/HttpBasicsExternal.java
+    line: 55
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random.nextInt() used for secret code"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge1/ImageServlet.java
+    line: 21
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random used for PINCODE"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/PasswordResetLink.java
+    line: 15
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random used for password reset link"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/EncodingAssignment.java
+    line: 37
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random picks lesson password"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java
+    line: 37
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random picks MD5 lesson secret"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java
+    line: 55
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random picks SHA-256 lesson secret"
+  - file: src/main/java/org/owasp/webgoat/lessons/csrf/CSRFGetFlag.java
+    line: 39
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random generates CSRF challenge flag"
+  - file: src/main/java/org/owasp/webgoat/lessons/csrf/CSRFGetFlag.java
+    line: 45
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random generates CSRF challenge flag"
+  - file: src/main/java/org/owasp/webgoat/lessons/csrf/CSRFGetFlag.java
+    line: 56
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random generates CSRF challenge flag"
+  - file: src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java
+    line: 25
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random seeds session ID"
+  - file: src/main/java/org/owasp/webgoat/lessons/httpbasics/HttpBasicsExternal.java
+    line: 35
+    algorithm: Weak-PRNG
+    verdict: noise
+    why: "Random field init; secret sink reported on line 55"
+  - file: src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java
+    line: 38
+    algorithm: Weak-PRNG
+    verdict: real
+    why: "Random picks JWT_SECRET"
+  - file: src/it/java/org/owasp/webgoat/integration/JWTLessonIntegrationTest.java
+    line: 286
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/playwright/webgoat/lessons/JWTLessonUITest.java
+    line: 208
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderJKUEndpointTest.java
+    line: 51
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/integration/JWTLessonIntegrationTest.java
+    line: 318
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/playwright/webgoat/lessons/JWTLessonUITest.java
+    line: 232
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/integration/CryptoIntegrationTest.java
+    line: 107
+    algorithm: MD5
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/playwright/webgoat/lessons/CryptographyLessonUITest.java
+    line: 100
+    algorithm: MD5
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/playwright/webgoat/lessons/CryptographyLessonUITest.java
+    line: 115
+    algorithm: MD5
+    verdict: noise
+    why: "test file"
+  - file: src/it/java/org/owasp/webgoat/playwright/webgoat/lessons/PostQuantumMigrationsLessonUITest.java
+    line: 140
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: src/test/java/org/owasp/webgoat/lessons/cryptography/postquantum/JcaEditorTest.java
+    line: 44
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: src/test/java/org/owasp/webgoat/lessons/cryptography/postquantum/JcaEditorTest.java
+    line: 50
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/postquantum/CryptoInventory.java
+    line: 50
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/VirtualAuthenticator.java
+    line: 69
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 30
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 53
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/PasswordResetLink.java
+    line: 20
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/webauthn/WebAuthnSupport.java
+    line: 282
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/test/java/org/owasp/webgoat/lessons/cryptography/postquantum/JcaEditorTest.java
+    line: 42
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: src/test/java/org/owasp/webgoat/lessons/cryptography/postquantum/JcaEditorTest.java
+    line: 79
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: src/test/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5Test.java
+    line: 18
+    algorithm: MD5
+    verdict: noise
+    why: "test file"
+  - file: src/test/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5Test.java
+    line: 21
+    algorithm: MD5
+    verdict: noise
+    why: "test file"
+  - file: src/main/java/org/owasp/webgoat/lessons/audienceconfusion/MiniIdp.java
+    line: 25
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 22
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/postquantum/CryptoInventory.java
+    line: 53
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/cryptography/postquantum/PostQuantumSigningAssignment.java
+    line: 19
+    algorithm: RSA
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 14
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 15
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 20
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 42
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 96
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 98
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 109
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 111
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 112
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 122
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 124
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 140
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 142
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 143
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 158
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 160
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 174
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 176
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 177
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 190
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 193
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 204
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 207
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 208
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 218
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 220
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 233
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 235
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 237
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 248
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 399
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/MD5.java
+    line: 486
+    algorithm: MD5
+    verdict: noise
+    why: "comment, Javadoc, or name mention"
+  - file: src/it/java/org/owasp/webgoat/playwright/webgoat/lessons/PostQuantumMigrationsLessonUITest.java
+    line: 136
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+
+# Not counted: Argon2id/SHA-256 non-password hashes, HmacSHA256, and JcaEditor.java sandbox interpreter (runs user-supplied algorithm names).

@@ -1,0 +1,58 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+repo: pygoat
+# Labelled 2026-12-19 by reading each hit, then searching the repo for crypto the scanner missed
+# (found_by: review). Rules for "real" vs "noise": see ../README.md.
+findings:
+  - file: dockerized_labs/broken_auth_lab/app.py
+    line: 103
+    algorithm: MD5
+    verdict: real
+    why: password-reset tokens are MD5(email + time), so they can be predicted
+
+  - file: dockerized_labs/crypto_failure_lab/app.py
+    line: 38
+    algorithm: MD5
+    verdict: real
+    why: login compares MD5 password hashes
+
+  - file: dockerized_labs/crypto_failure_lab/app.py
+    line: 25
+    algorithm: SHA-1
+    verdict: real
+    why: custom_hash() stores passwords as SHA-1
+
+  - file: dockerized_labs/auth_failure_lab/app.py
+    line: 99
+    algorithm: Weak-PRNG
+    verdict: real
+    why: one-time codes from random.randint (predictable, and only 3 digits)
+
+  - file: dockerized_labs/crypto_failure_lab/app.py
+    line: 9
+    algorithm: MD5
+    verdict: noise
+    why: the word MD5 in a comment ("user data with MD5 hashes")
+
+  - file: dockerized_labs/crypto_failure_lab/app.py
+    line: 16
+    algorithm: SHA-1
+    verdict: noise
+    why: the word SHA1 in a comment
+
+  # Missed by the scanner
+  - file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+    line: 50
+    algorithm: Weak-PRNG
+    verdict: real
+    found_by: review
+    why: generate_api_key() builds API keys with random.choices; returned from a function named like a secret (caught since the py.random_secret return rule)
+
+  - file: dockerized_labs/auth_failure_lab/app.py
+    line: 213
+    algorithm: Weak-KDF
+    verdict: real
+    found_by: review
+    why: passwords stored as unsalted SHA-256 (a fast hash, not a password KDF); caught since py.fast_hash_password
+
+  # Not counted: random.choices for ticket codes in introduction/views.py:241 and
+  # insecure_design_lab/app.py:34 (identifiers, not secrets). Code in templates/*.html is lesson text.

@@ -1,0 +1,165 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+repo: certmagic
+findings:
+  - file: crypto.go
+    line: 72
+    algorithm: RSA
+    verdict: real
+    why: "x509.ParsePKCS1PrivateKey"
+  - file: crypto.go
+    line: 367
+    algorithm: RSA
+    verdict: real
+    why: "rsa.GenerateKey 2048"
+  - file: crypto.go
+    line: 369
+    algorithm: RSA
+    verdict: real
+    why: "rsa.GenerateKey 3072"
+  - file: crypto.go
+    line: 371
+    algorithm: RSA
+    verdict: real
+    why: "rsa.GenerateKey 4096"
+  - file: crypto.go
+    line: 373
+    algorithm: RSA
+    verdict: real
+    why: "rsa.GenerateKey 8192"
+  - file: account.go
+    line: 105
+    algorithm: ECDSA
+    verdict: real
+    why: "ecdsa.GenerateKey P-256 for ACME account"
+  - file: crypto.go
+    line: 89
+    algorithm: ECDSA
+    verdict: real
+    why: "x509.ParseECPrivateKey"
+  - file: crypto.go
+    line: 363
+    algorithm: ECDSA
+    verdict: real
+    why: "ecdsa.GenerateKey P-256"
+  - file: crypto.go
+    line: 365
+    algorithm: ECDSA
+    verdict: real
+    why: "ecdsa.GenerateKey P-384"
+  - file: crypto.go
+    line: 360
+    algorithm: Ed25519
+    verdict: real
+    why: "ed25519.GenerateKey"
+  - file: crypto_test.go
+    line: 34
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: crypto_test.go
+    line: 97
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: ari_replaces_test.go
+    line: 51
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: crypto_test.go
+    line: 64
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: crypto_test.go
+    line: 99
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: events_test.go
+    line: 95
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 25
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 37
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 50
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 58
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 69
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 383
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: crypto.go
+    line: 44
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, or type mention"
+  - file: account.go
+    line: 21
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, or type mention"
+  - file: crypto.go
+    line: 20
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, or type mention"
+  - file: crypto.go
+    line: 78
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, or type mention"
+  - file: ari_replaces_test.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: crypto_test.go
+    line: 22
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: crypto_test.go
+    line: 98
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: events_test.go
+    line: 19
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ocsp_test.go
+    line: 7
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: crypto.go
+    line: 55
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, or type mention"
+
+# Not counted: crypto/rand is CSPRNG; math/rand/v2 in cache.go/certificates.go/config.go is only jitter, shuffling, and an rw_test key.

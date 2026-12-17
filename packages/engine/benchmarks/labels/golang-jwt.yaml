@@ -1,0 +1,998 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+repo: golang-jwt
+findings:
+  - file: rsa_utils.go
+    line: 27
+    algorithm: RSA
+    verdict: real
+    why: "x509.ParsePKCS1PrivateKey"
+  - file: rsa_utils.go
+    line: 63
+    algorithm: RSA
+    verdict: real
+    why: "x509.ParsePKCS1PrivateKey (encrypted)"
+  - file: rsa_utils.go
+    line: 94
+    algorithm: RSA
+    verdict: real
+    why: "x509.ParsePKCS1PublicKey"
+  - file: ecdsa.go
+    line: 83
+    algorithm: ECDSA
+    verdict: real
+    why: "ecdsa.Verify"
+  - file: ecdsa.go
+    line: 111
+    algorithm: ECDSA
+    verdict: real
+    why: "ecdsa.Sign"
+  - file: ecdsa_utils.go
+    line: 27
+    algorithm: ECDSA
+    verdict: real
+    why: "x509.ParseECPrivateKey"
+  - file: rsa.go
+    line: 65
+    algorithm: RSA-Signature
+    verdict: real
+    why: "rsa.VerifyPKCS1v15"
+  - file: rsa.go
+    line: 88
+    algorithm: RSA-Signature
+    verdict: real
+    why: "rsa.SignPKCS1v15"
+  - file: rsa_pss.go
+    line: 103
+    algorithm: RSA-Signature
+    verdict: real
+    why: "rsa.VerifyPSS"
+  - file: rsa_pss.go
+    line: 127
+    algorithm: RSA-Signature
+    verdict: real
+    why: "rsa.SignPSS"
+  - file: ecdsa.go
+    line: 34
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES256 signing method registration"
+  - file: ecdsa.go
+    line: 40
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES384 signing method registration"
+  - file: ecdsa.go
+    line: 46
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES512 signing method registration"
+  - file: rsa.go
+    line: 25
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS256 signing method registration"
+  - file: rsa.go
+    line: 31
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS384 signing method registration"
+  - file: rsa.go
+    line: 37
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS512 signing method registration"
+  - file: rsa_pss.go
+    line: 31
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS256 signing method registration"
+  - file: rsa_pss.go
+    line: 48
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS384 signing method registration"
+  - file: rsa_pss.go
+    line: 65
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS512 signing method registration"
+  - file: ed25519.go
+    line: 49
+    algorithm: Ed25519
+    verdict: real
+    why: "ed25519.Verify"
+  - file: rsa_test.go
+    line: 123
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 128
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: test/sample_key.pub
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: http_example_test.go
+    line: 137
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 104
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 114
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 124
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 134
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 175
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 185
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 195
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 205
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 215
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 225
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 235
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 245
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 255
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 265
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 275
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 285
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 295
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 305
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 315
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 325
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 335
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 345
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 355
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 365
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 375
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 385
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 395
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 405
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 417
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 429
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 441
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 453
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 465
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 475
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 485
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 495
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 503
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 505
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 659
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 668
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 677
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 686
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 695
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 704
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 716
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 727
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 738
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 749
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 761
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 772
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 783
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 794
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 838
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: request/request_test.go
+    line: 68
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 104
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 112
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 117
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 120
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 123
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 126
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 94
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 108
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 194
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 204
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 214
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: test/ec256-private.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/ec256-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/ec384-private.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/ec384-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/ec512-private.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/ec512-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/examplePaddedKey-public.pem
+    line: 1
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/privateSecure.pem
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 25
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 33
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 41
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 49
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 121
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 135
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 334
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 338
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 344
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 348
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: parser_test.go
+    line: 354
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 24
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 31
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 38
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 45
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 26
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 32
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 38
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 44
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: test/ed25519-private.pem
+    line: 1
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: test/ed25519-public.pem
+    line: 1
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: ecdsa.go
+    line: 12
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 16
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 17
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 57
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 91
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: rsa.go
+    line: 54
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: rsa.go
+    line: 76
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: rsa_pss.go
+    line: 88
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: rsa_pss.go
+    line: 115
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: rsa_utils.go
+    line: 12
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: rsa_utils.go
+    line: 13
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 5
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 13
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 60
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 62
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 65
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 94
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 96
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa.go
+    line: 99
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 11
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 12
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 16
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 33
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 35
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 43
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 62
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: ecdsa_utils.go
+    line: 64
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: parser_test.go
+    line: 328
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 57
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 80
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 125
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 130
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 169
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 181
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 4
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 61
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 63
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 84
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 86
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: rsa.go
+    line: 9
+    algorithm: RSA
+    verdict: noise
+    why: "comment, import, type, or name mention"
+  - file: http_example_test.go
+    line: 3
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: cmd/jwt/main.go
+    line: 148
+    algorithm: RSA
+    verdict: real
+    why: "CLI loads the key: jwt.ParseRSAPublicKeyFromPEM"
+  - file: cmd/jwt/main.go
+    line: 241
+    algorithm: RSA
+    verdict: real
+    why: "CLI loads the key: jwt.ParseRSAPrivateKeyFromPEM"
+  - file: cmd/jwt/main.go
+    line: 146
+    algorithm: ECDSA
+    verdict: real
+    why: "CLI loads the key: jwt.ParseECPublicKeyFromPEM"
+  - file: cmd/jwt/main.go
+    line: 232
+    algorithm: ECDSA
+    verdict: real
+    why: "CLI loads the key: jwt.ParseECPrivateKeyFromPEM"
+  - file: cmd/jwt/main.go
+    line: 150
+    algorithm: Ed25519
+    verdict: real
+    why: "CLI loads the key: jwt.ParseEdPublicKeyFromPEM"
+  - file: cmd/jwt/main.go
+    line: 250
+    algorithm: Ed25519
+    verdict: real
+    why: "CLI loads the key: jwt.ParseEdPrivateKeyFromPEM"
+  - file: http_example_test.go
+    line: 39
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: http_example_test.go
+    line: 45
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 56
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 79
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 51
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 69
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 88
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 102
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 135
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 139
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 143
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 147
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 151
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 156
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 160
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 164
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 168
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 180
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 189
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 199
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_test.go
+    line: 209
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: test/helpers.go
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: test/helpers.go
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 62
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 85
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 120
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ecdsa_test.go
+    line: 133
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 103
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: rsa_pss_test.go
+    line: 111
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: test/helpers.go
+    line: 52
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: test/helpers.go
+    line: 64
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: ed25519_test.go
+    line: 43
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"
+  - file: ed25519_test.go
+    line: 67
+    algorithm: Ed25519
+    verdict: noise
+    why: "test file"

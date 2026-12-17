@@ -1,0 +1,209 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+repo: kjwt
+findings:
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Operations.kt
+    line: 176
+    algorithm: RSA
+    verdict: real
+    why: "KeyPairGenerator RSA"
+  - file: jwks/src/main/kotlin/io/github/nefilim/kjwt/jwks/JWKS.kt
+    line: 134
+    algorithm: RSA
+    verdict: real
+    why: "KeyFactory RSA for JWK"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Operations.kt
+    line: 169
+    algorithm: ECDSA
+    verdict: real
+    why: "KeyPairGenerator EC"
+  - file: jwks/src/main/kotlin/io/github/nefilim/kjwt/jwks/JWKS.kt
+    line: 114
+    algorithm: ECDSA
+    verdict: real
+    why: "KeyFactory EC for JWK"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 143
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS256 headerID"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 144
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA256withRSA"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 150
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS384 headerID"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 151
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA384withRSA"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 157
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS512 headerID"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 158
+    algorithm: RSA-Signature
+    verdict: real
+    why: "SHA512withRSA"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 193
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES256 headerID"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 194
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA256withECDSA"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 195
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve param of same ECDSA definition on line above"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 202
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA256withECDSA (ES256K)"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 203
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve param of same ECDSA definition on line above"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 209
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES384 headerID"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 210
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA384withECDSA"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 211
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve param of same ECDSA definition on line above"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 217
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES512 headerID"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 218
+    algorithm: ECDSA
+    verdict: real
+    why: "SHA512withECDSA"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 219
+    algorithm: ECDSA
+    verdict: noise
+    why: "curve param of same ECDSA definition on line above"
+  - file: google-kms-grpc/src/main/kotlin/io/github/nefilim/kjwt/googlekms/GoogleKMS.kt
+    line: 194
+    algorithm: SHA-1
+    verdict: real
+    why: "MessageDigest SHA-1 for JWT key ID hash"
+  - file: core/src/test/kotlin/io/github/nefilim/kjwt/JWTSpec.kt
+    line: 205
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: core/src/test/kotlin/io/github/nefilim/kjwt/JWTSpec.kt
+    line: 228
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 128
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 129
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 139
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 172
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 185
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 187
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file"
+  - file: google-kms-grpc/src/main/kotlin/io/github/nefilim/kjwt/googlekms/GoogleKMS.kt
+    line: 136
+    algorithm: RSA
+    verdict: noise
+    why: "comment or name mention"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 267
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment or name mention"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 272
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment or name mention"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 293
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment or name mention"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 322
+    algorithm: ECDSA
+    verdict: noise
+    why: "comment or name mention"
+  - file: core/src/test/kotlin/io/github/nefilim/kjwt/JWTSpec.kt
+    line: 211
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 140
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 158
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 159
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: jwks/src/test/kotlin/io/github/nefilim/kjwt/jwks/JWKSpec.kt
+    line: 171
+    algorithm: RSA
+    verdict: noise
+    why: "test file"
+  - file: core/src/main/kotlin/io/github/nefilim/kjwt/Algorithms.kt
+    line: 201
+    algorithm: JWT-ES256
+    verdict: real
+    found_by: review
+    why: "ES256K headerID missed by jwt.es256 regex"

@@ -1,0 +1,135 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Built from this source checkout. To run the published images instead (nothing to build), use deploy/compose.yml;
+# keep the two in step (integrations/tests/test_self_hosting.py checks).
+#
+# QuantumPatch self-hosted: Caddy (the front door), the web app, the API (+ background worker)
+# and PostgreSQL.
+#
+#   docker compose up --build                      # http://localhost
+#
+# Only Caddy is published. It sends /api/* to the API and everything else to the web app, so the
+# browser, the CLI and the MCP server all use one address (API: http://localhost/api/...).
+# On a server with a domain, set QP_SITE_ADDRESS=qp.example.com and QP_PUBLIC_URL=https://qp.example.com
+# in .env: Caddy then gets an HTTPS certificate automatically. Changing the published port (e.g.
+# QP_HTTP_PORT=8080) also needs QP_PUBLIC_URL=http://localhost:8080.
+#
+# Required: create a .env file next to this one containing a secret key:
+#
+#   echo "QP_SECRET_KEY=$(openssl rand -hex 32)" > .env
+#
+# Recommended: a master key, so organizations can store their own AI provider keys (encrypted with it).
+# Keep it out of database backups; losing it means re-entering those keys.
+#
+#   echo "QP_MASTER_KEY=$(openssl rand -base64 32)" >> .env
+#
+# Optional: POSTGRES_PASSWORD in that same .env (letters and digits only, since it is placed
+# inside a URL), and backend/.env (copied from backend/.env.example) for LLM keys and GitHub.
+#
+# Scaling out: run jobs in separate worker containers instead of inside the app.
+#
+#   QP_MODE=api docker compose --profile workers up --build --scale worker=3
+
+x-backend: &backend
+  # One image for the app and the workers: built once, shared by both services.
+  image: quantumpatch-backend:local
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file:
+    - path: backend/.env
+      required: false
+  volumes:
+    # Cloned repositories, shared so a fix can run on a different container than its scan
+    - repos:/data/repos
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+asyncpg://quantumpatch:${POSTGRES_PASSWORD:-quantumpatch}@postgres:5432/quantumpatch
+  CLONE_ROOT: /data/repos
+  # Always off here, even if backend/.env (copied from .env.example) says otherwise
+  QP_DEV_MODE: "false"
+  # The address people use (sign-in links, emails, allowed request origin). Must match Caddy's.
+  QP_PUBLIC_URL: ${QP_PUBLIC_URL:-http://localhost}
+  QP_SECRET_KEY: "${QP_SECRET_KEY:?Set QP_SECRET_KEY in a .env file next to docker-compose.yml (generate one with: openssl rand -hex 32)}"
+  # From the .env next to this file (this setting wins over backend/.env). Empty: AI keys can't be stored.
+  QP_MASTER_KEY: "${QP_MASTER_KEY:-}"
+  QP_MASTER_KEY_PREVIOUS: "${QP_MASTER_KEY_PREVIOUS:-}"
+
+services:
+  postgres:
+    # Pinned by digest (like the Dockerfiles' base images); Dependabot proposes updates.
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    environment:
+      POSTGRES_USER: quantumpatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quantumpatch}
+      POSTGRES_DB: quantumpatch
+    # Deliberately not published to the host: only the app containers can reach it.
+    # For a psql shell: docker compose exec postgres psql -U quantumpatch
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quantumpatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    <<: *backend
+    # Apply database migrations, then start the API (and, with QP_MODE=all, the worker).
+    # --forwarded-allow-ips '*': take the client IP from Caddy's X-Forwarded-For. Safe only because
+    # port 8000 is NOT published: Caddy (and the web app) are the only things that can reach it.
+    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips '*'"
+    environment:
+      <<: *backend-env
+      QP_MODE: ${QP_MODE:-all}
+    # Deliberately not published: reach the API through Caddy at http://localhost/api/...
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    <<: *backend
+    profiles: ["workers"]
+    command: python -m app.worker
+    environment:
+      <<: *backend-env
+    depends_on:
+      app:
+        condition: service_healthy  # migrations have been applied
+
+  frontend:
+    image: quantumpatch-frontend:local
+    build:
+      context: frontend
+      args:
+        QP_BACKEND_URL: http://app:8000
+        NEXT_PUBLIC_SITE_URL: ${QP_PUBLIC_URL:-http://localhost}
+    # Not published: Caddy serves it.
+    depends_on:
+      app:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports:
+      - "${QP_HTTP_PORT:-80}:80"
+      - "${QP_HTTPS_PORT:-443}:443"
+    environment:
+      QP_SITE_ADDRESS: ${QP_SITE_ADDRESS:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data  # HTTPS certificates
+      - caddy_config:/config
+    depends_on:
+      - app
+      - frontend
+
+volumes:
+  pgdata:
+  repos:
+  caddy_data:
+  caddy_config:

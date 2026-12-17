@@ -1,0 +1,187 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+repo: node-jsonwebtoken
+# Labelled 2026-12-19 by reading each hit, then searching sign.js, verify.js, decode.js and lib/ for
+# crypto the scanner missed (found_by: review). Rules: see ../README.md. Added as an unseen repo
+# before Tree-sitter work. A JWT library: its lists of supported algorithms are its configuration points.
+findings:
+  - file: lib/validateAsymmetricKey.js
+    line: 5
+    algorithm: JWT-ES256
+    verdict: real
+    why: "EC keys are allowed to sign/verify ES256/384/512 (ECDSA)"
+
+  - file: lib/validateAsymmetricKey.js
+    line: 6
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RSA keys are allowed to sign/verify RS*/PS*"
+
+  - file: lib/validateAsymmetricKey.js
+    line: 7
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RSA-PSS keys are allowed to sign/verify PS*"
+
+  - file: lib/validateAsymmetricKey.js
+    line: 11
+    algorithm: ECDSA
+    verdict: real
+    why: "ES256 requires the P-256 curve"
+
+  - file: sign.js
+    line: 14
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES256/384/512 are supported signing algorithms"
+
+  - file: sign.js
+    line: 14
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS256/384/512 are supported signing algorithms"
+
+  - file: sign.js
+    line: 16
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS256/384/512 are added to the signing algorithms"
+
+  - file: verify.js
+    line: 11
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS* accepted when verifying with a public key"
+
+  - file: verify.js
+    line: 12
+    algorithm: JWT-ES256
+    verdict: real
+    why: "ES* accepted when verifying with an EC key"
+
+  - file: verify.js
+    line: 13
+    algorithm: JWT-RS256
+    verdict: real
+    why: "RS* accepted when verifying with an RSA key"
+
+  - file: verify.js
+    line: 17
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS* accepted when verifying with a public key"
+
+  - file: verify.js
+    line: 18
+    algorithm: JWT-RS256
+    verdict: real
+    why: "PS* accepted when verifying with an RSA key"
+
+  # ---- likely noise: tests, fixtures, comments and mentions (each checked)
+  - {file: 'lib/validateAsymmetricKey.js', line: 56, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'lib/validateAsymmetricKey.js', line: 60, algorithm: RSA, verdict: noise, why: "the name only, in text or a label (mention)"}
+  - {file: 'test/async_sign.tests.js', line: 57, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/async_sign.tests.js', line: 64, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/async_sign.tests.js', line: 66, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/async_sign.tests.js', line: 73, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/async_sign.tests.js', line: 75, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/async_sign.tests.js', line: 81, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/dsa-private.pem', line: 1, algorithm: DSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/dsa-public.pem', line: 1, algorithm: DSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/ecdsa-private.pem', line: 9, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/ecdsa-public-invalid.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/ecdsa-public-x509.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/ecdsa-public-x509.pem', line: 1, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/ecdsa-public.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/invalid_pub.pem', line: 1, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/invalid_pub.pem', line: 1, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/issue_70.tests.js', line: 10, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 21, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 22, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 23, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 24, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 25, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 179, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 191, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.asymmetric_signing.tests.js', line: 201, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.hs.tests.js', line: 12, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.malicious.tests.js', line: 15, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.malicious.tests.js', line: 19, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.malicious.tests.js', line: 21, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/jwt.malicious.tests.js', line: 27, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/option-complete.test.js', line: 13, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/prime256v1-private.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/priv.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/pub.pem', line: 1, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/pub.pem', line: 1, algorithm: SHA-1, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-private.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-pss-invalid-salt-length-private.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-pss-private.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 6, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 13, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 19, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 22, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 29, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 31, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public-key.tests.js', line: 40, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/rsa-public.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 10, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 23, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 24, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 25, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 27, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 28, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 29, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 31, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 32, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/schema.tests.js', line: 33, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/secp384r1-private.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/secp521r1-private.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 50, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 62, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 74, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 74, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 75, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 76, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 80, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 116, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 119, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 120, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 123, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 127, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 131, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/validateAsymmetricKey.tests.js', line: 136, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/verify.tests.js', line: 16, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/verify.tests.js', line: 288, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/verify.tests.js', line: 297, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/wrong_alg.tests.js', line: 28, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/wrong_alg.tests.js', line: 37, algorithm: JWT-RS256, verdict: noise, why: "in a test or fixture (not shipped)"}
+
+  # ---- missed by the scanner
+  - file: lib/validateAsymmetricKey.js
+    line: 12
+    algorithm: ECDSA
+    verdict: real
+    found_by: review
+    why: "ES384 requires secp384r1 (ECDSA P-384); only P-256 curve names are recognised"
+
+  - file: lib/validateAsymmetricKey.js
+    line: 13
+    algorithm: ECDSA
+    verdict: real
+    found_by: review
+    why: "ES512 requires secp521r1 (ECDSA P-521)"
+
+# Not counted: jws.sign / jws.verify (sign.js:232/246, verify.js:165) sign and verify with whichever algorithm
+  # the lists above allow, possibly HS256; the lists are the labelled configuration points. The 2048-bit minimum
+  # RSA key size checks are protections, not uses.
+
+  # ---- likely noise found after the XML-DSig/curve/signature rules (each group checked)
+  - {file: "test/schema.tests.js", line: 11, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/schema.tests.js", line: 12, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/validateAsymmetricKey.tests.js", line: 18, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/validateAsymmetricKey.tests.js", line: 27, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/validateAsymmetricKey.tests.js", line: 75, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/validateAsymmetricKey.tests.js", line: 76, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/validateAsymmetricKey.tests.js", line: 81, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: "test/validateAsymmetricKey.tests.js", line: 82, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}

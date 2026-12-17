@@ -1,0 +1,150 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Drop-in GitLab CI template for QuantumPatch PQC Gate
+# Include this file in your .gitlab-ci.yml and override any QP_* variable as needed.
+quantumpatch_pqc_scan:
+  image: python:3.13-slim
+  stage: test
+  variables:
+    GIT_DEPTH: "0"
+    QP_REF: "main"
+    QP_PATH: "."
+    QP_DIFF: ""
+    QP_CONFIG: ""
+    QP_POLICY_FROM_BASE: "true"
+    QP_PROFILE: ""
+    QP_SHELF_LIFE: ""
+    QP_MIN_SCORE: ""
+    QP_FAIL_ON_TIER1: "false"
+    QP_FAIL_ON_SEVERITY: ""
+    QP_FAIL_ON_WAVE: ""
+    QP_INCLUDE_NOISE: "false"
+    QP_MAX_SARIF_RESULTS: "5000"
+    QP_SARIF_FILE: "quantumpatch-results.sarif"
+    QP_CBOM_FILE: "quantumpatch-cbom.json"
+    QP_METRICS_FILE: "quantumpatch-metrics.json"
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git
+    - pip install --quiet
+        "quantumpatch-engine[parsers] @ git+https://github.com/Abbas-coding/quantumpatch.git@${QP_REF}#subdirectory=packages/engine"
+        "quantumpatch @ git+https://github.com/Abbas-coding/quantumpatch.git@${QP_REF}#subdirectory=packages/cli"
+  script:
+    - |
+      set -eu
+
+      case "$QP_DIFF" in
+        -*)
+          echo "ERROR: QP_DIFF must not start with '-': $QP_DIFF" >&2
+          exit 1
+          ;;
+      esac
+
+      EFFECTIVE_CONFIG="$QP_CONFIG"
+      if [ -n "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-}" ]; then
+        EFFECTIVE_CONFIG="$(python3 - <<'PY'
+      import os, pathlib, subprocess, sys
+
+      target_branch = os.environ["CI_MERGE_REQUEST_TARGET_BRANCH_NAME"]
+      qp_path = os.environ.get("QP_PATH", ".") or "."
+      qp_config = os.environ.get("QP_CONFIG", "").strip()
+      from_base = os.environ.get("QP_POLICY_FROM_BASE", "true").strip().lower() == "true"
+      base_spec = f"origin/{target_branch}"
+
+      verify = subprocess.run(["git", "rev-parse", "--verify", "--quiet", base_spec], capture_output=True, text=True)
+      if verify.returncode != 0:
+          if from_base:
+              print(
+                  f"ERROR: Target branch '{base_spec}' is not available (keep GIT_DEPTH: '0' or set QP_POLICY_FROM_BASE: 'false').",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          print(qp_config)
+          sys.exit(0)
+
+      repo_root = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+      scan_root = (pathlib.Path.cwd() / qp_path).resolve()
+      try:
+          rel_prefix = scan_root.relative_to(repo_root).as_posix()
+      except ValueError:
+          rel_prefix = "."
+
+      def _join_rel(name: str) -> str:
+          cleaned = name.replace("\\", "/").lstrip("./")
+          return cleaned if rel_prefix in ("", ".") else f"{rel_prefix}/{cleaned}"
+
+      candidates = [_join_rel(qp_config)] if qp_config else [_join_rel("quantumpatch.yaml"), _join_rel(".quantumpatch.yaml")]
+      diff_proc = subprocess.run(["git", "diff", "--name-only", f"{base_spec}...HEAD", "--", *candidates], capture_output=True, text=True)
+      changed = [line.strip() for line in diff_proc.stdout.splitlines() if line.strip()]
+      if changed:
+          print(
+              f"WARNING: Merge request modifies policy file(s) {', '.join(changed)} "
+              f"(controls gates, suppressions, and tier2). Enforcing policy from {base_spec}.",
+              file=sys.stderr,
+          )
+
+      if not from_base:
+          print(qp_config)
+          sys.exit(0)
+
+      out_file = pathlib.Path("/tmp/quantumpatch-base-policy.yaml")
+      found = False
+      for cand in candidates:
+          show = subprocess.run(["git", "show", f"{base_spec}:{cand}"], capture_output=True)
+          if show.returncode == 0:
+              out_file.write_bytes(show.stdout)
+              found = True
+              break
+      if not found:
+          if qp_config:
+              print(f"ERROR: Policy file '{qp_config}' not found on target branch '{base_spec}'.", file=sys.stderr)
+              sys.exit(1)
+          out_file.write_text("{}\n", encoding="utf-8")
+      print(str(out_file))
+      PY
+      )"
+      fi
+
+      set -- \
+        --format sarif \
+        --out "$QP_SARIF_FILE" \
+        --cbom-out "$QP_CBOM_FILE" \
+        --metrics-out "$QP_METRICS_FILE" \
+        --max-sarif-results "$QP_MAX_SARIF_RESULTS"
+      if [ -n "${CI_PROJECT_URL:-}" ]; then
+        set -- "$@" --repo-url "$CI_PROJECT_URL"
+      fi
+      if [ -n "$QP_PROFILE" ]; then
+        set -- "$@" --profile "$QP_PROFILE"
+      fi
+      if [ -n "$QP_SHELF_LIFE" ]; then
+        set -- "$@" --shelf-life "$QP_SHELF_LIFE"
+      fi
+      if [ -n "$QP_DIFF" ]; then
+        set -- "$@" --diff "$QP_DIFF"
+      fi
+      if [ -n "$EFFECTIVE_CONFIG" ]; then
+        set -- "$@" --config "$EFFECTIVE_CONFIG"
+      fi
+      if [ -n "$QP_MIN_SCORE" ]; then
+        set -- "$@" --min-score "$QP_MIN_SCORE"
+      fi
+      if [ "$QP_FAIL_ON_TIER1" = "true" ]; then
+        set -- "$@" --fail-on-tier1
+      fi
+      if [ -n "$QP_FAIL_ON_SEVERITY" ]; then
+        set -- "$@" --fail-on-severity "$QP_FAIL_ON_SEVERITY"
+      fi
+      if [ -n "$QP_FAIL_ON_WAVE" ]; then
+        set -- "$@" --fail-on-wave "$QP_FAIL_ON_WAVE"
+      fi
+      if [ "$QP_INCLUDE_NOISE" = "true" ]; then
+        set -- "$@" --include-noise
+      fi
+      quantumpatch scan "$@" -- "$QP_PATH"
+  artifacts:
+    when: always
+    paths:
+      - $QP_SARIF_FILE
+      - $QP_CBOM_FILE
+      - $QP_METRICS_FILE
+    reports:
+      sast: $QP_SARIF_FILE

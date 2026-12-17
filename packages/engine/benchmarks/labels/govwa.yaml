@@ -1,0 +1,18 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+repo: govwa
+findings:
+  - file: user/user.go
+    line: 160
+    algorithm: MD5
+    verdict: real
+    why: "md5.New() hash call"
+  - file: vulnerability/csa/csa.go
+    line: 62
+    algorithm: MD5
+    verdict: real
+    why: "md5.New() hash call"
+  - file: vulnerability/idor/idor.go
+    line: 164
+    algorithm: MD5
+    verdict: real
+    why: "md5.New() hash call"

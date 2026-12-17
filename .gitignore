@@ -1,0 +1,70 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# SQLite & Local Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Temp cloned target repos
+tmp_repos/
+repos_tmp/
+
+# Frontend (Next.js / Node)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.vercel/
+frontend/e2e/.auth/
+frontend/test-results/
+frontend/playwright-report/
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local-only notes, planning & roadmap (never published)
+.private/
+# Local agent instructions and project context (root only; frontend/AGENTS.md is tracked)
+/AGENTS.md
+/CLAUDE.md
+/CONTEXT.md
+
+# Extra Python / tooling caches
+.venv*/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
+
+# Node (any package)
+node_modules/
+.next/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Python build artifacts
+build/
+dist/

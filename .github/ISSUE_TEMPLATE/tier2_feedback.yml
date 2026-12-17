@@ -1,0 +1,67 @@
+name: Tier 2 feedback (preview / beta)
+description: You tried a Tier 2a or Tier 2b change. Tell us how it went, good or bad
+title: "[Tier 2 feedback] "
+labels: ["tier-2", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying this early. Failures are the most useful reports.
+
+        **This issue is public.** Don't paste private code, secrets or internal hostnames; a short, simplified
+        snippet is enough. If a change made something less secure (for example, it accepts a signature it
+        shouldn't), **don't post it here**: report it privately as described in
+        [SECURITY.md](https://github.com/Abbas-coding/quantumpatch/blob/main/SECURITY.md).
+  - type: dropdown
+    id: class
+    attributes:
+      label: Which kind of change?
+      description: The badge on the finding or the pull request title says which.
+      options:
+        - Tier 2a (preview) - hybrid key exchange in a TLS setting
+        - Tier 2b (beta) - AI-written signature migration
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How far did it get?
+      options:
+        - Merged, and it works
+        - Merged after I edited it
+        - Pull request opened, but I didn't merge it
+        - It said it was not applied, or no attempt passed the checks
+        - It broke the build, the tests or something at runtime
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What you had to change, what broke, or the reason shown for not applying it.
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: What is it running on?
+      placeholder: "Go 1.27 + golang-jwt v5, nginx with OpenSSL 3.5, ..."
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: AI model (Tier 2b only)
+      placeholder: "The model set under Settings > AI providers"
+  - type: input
+    id: link
+    attributes:
+      label: Link to the pull request (only if it's public)
+  - type: input
+    id: version
+    attributes:
+      label: QuantumPatch version or commit
+    validations:
+      required: true

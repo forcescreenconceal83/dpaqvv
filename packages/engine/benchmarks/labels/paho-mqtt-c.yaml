@@ -1,0 +1,449 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+repo: paho-mqtt-c
+findings:
+  - file: src/SHA1.c
+    line: 28
+    algorithm: SHA-1
+    verdict: real
+    why: "Windows CryptoAPI CryptCreateHash(..., CALG_SHA1, ...)"
+  - file: src/SHA1.c
+    line: 231
+    algorithm: SHA-1
+    verdict: noise
+    why: "built-in #ifdef SHA1_TEST self-test block"
+  - file: src/SSLSocket.c
+    line: 284
+    algorithm: TLS-Legacy
+    verdict: noise
+    why: "version_string_table display lookup table for logging, not TLS config"
+  - file: src/SSLSocket.c
+    line: 285
+    algorithm: TLS-Legacy
+    verdict: noise
+    why: "version_string_table display lookup table for logging, not TLS config"
+  - file: src/SSLSocket.c
+    line: 589
+    algorithm: TLS-Legacy
+    verdict: real
+    why: "SSL_CTX_new(TLSv1_client_method()) configures legacy TLS 1.0"
+  - file: src/SSLSocket.c
+    line: 594
+    algorithm: TLS-Legacy
+    verdict: real
+    why: "SSL_CTX_new(TLSv1_1_client_method()) configures legacy TLS 1.1"
+  - file: src/WebSocket.c
+    line: 1503
+    algorithm: SHA-1
+    verdict: real
+    why: "OpenSSL 3 EVP_DigestInit(sha1_ctx, EVP_sha1()) for WebSocket accept key"
+  - file: src/WebSocket.c
+    line: 1528
+    algorithm: SHA-1
+    verdict: real
+    why: "fallback SHA1_Init(&ctx) for WebSocket accept key"
+  - file: src/SHA1.c
+    line: 23
+    algorithm: SHA-1
+    verdict: noise
+    why: "Windows SHA1_Init wrapper signature (actual CALG_SHA1 call is at line 28)"
+  - file: src/SHA1.c
+    line: 76
+    algorithm: SHA-1
+    verdict: real
+    why: "fallback pure-C SHA1_Init implementation"
+  - file: src/SHA1.h
+    line: 63
+    algorithm: SHA-1
+    verdict: noise
+    why: "C header prototype declaration"
+  - file: test/ssl/client-expired.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client-revoked.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client-revoked.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.pem
+    line: 83
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/server-expired.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/server.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/server.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-alt-ca.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-alt-ca.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-bad-root-ca.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-fake-root-ca.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-root-ca.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-signing-ca.csr
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-signing-ca.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/server/server-mitm.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/server/server.key
+    line: 1
+    algorithm: RSA
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/all-ca.crt
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/all-ca.crt
+    line: 80
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/capath/server.pem
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/capath/test-root-ca.pem
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client-expired.crt
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client-revoked.crt
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.crt
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.pem
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.pem
+    line: 167
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/client.pem
+    line: 189
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/rootCA/newcerts/01.pem
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/rootCA/newcerts/02.pem
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/server.crt
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/signingCA/newcerts/01.pem
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/signingCA/newcerts/02.pem
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/signingCA/newcerts/03.pem
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/signingCA/newcerts/04.pem
+    line: 60
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/signingCA/newcerts/05.pem
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-alt-ca.crt
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-bad-root-ca.crt
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-fake-root-ca.crt
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-root-ca.crt
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/ssl/test-signing-ca.crt
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/all-ca.crt
+    line: 42
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/all-ca.crt
+    line: 58
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/server/server-mitm.crt
+    line: 44
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/server/server.crt
+    line: 44
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/test-root-ca.crt
+    line: 1
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/test-signing-ca.crt
+    line: 42
+    algorithm: RSA-Signature
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/mqttsas.py
+    line: 167
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_websocket_control_frames.c
+    line: 289
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_websocket_frames.c
+    line: 249
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/all-ca.crt
+    line: 42
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/all-ca.crt
+    line: 58
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/server/server-mitm.crt
+    line: 44
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/server/server.crt
+    line: 44
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/test-root-ca.crt
+    line: 1
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/tls-testing/keys/test-signing-ca.crt
+    line: 42
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_issue1592ws.c
+    line: 221
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_issue1592ws.c
+    line: 485
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: src/SSLSocket.c
+    line: 324
+    algorithm: TLS-Legacy
+    verdict: noise
+    why: "comment mention"
+  - file: src/SSLSocket.c
+    line: 585
+    algorithm: TLS-Legacy
+    verdict: noise
+    why: "comment mention"
+  - file: src/SHA1.c
+    line: 17
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/WebSocket.c
+    line: 43
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: test/test3.c
+    line: 1656
+    algorithm: AES-128
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test5.c
+    line: 2430
+    algorithm: AES-128
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_websocket_control_frames.c
+    line: 290
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_websocket_frames.c
+    line: 250
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: src/SHA1.c
+    line: 106
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/SHA1.h
+    line: 23
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/SHA1.h
+    line: 52
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/SHA1.h
+    line: 56
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/SHA1.h
+    line: 66
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/SHA1.h
+    line: 78
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: src/SHA1.h
+    line: 80
+    algorithm: SHA-1
+    verdict: noise
+    why: "include, comment, or macro mention"
+  - file: test/test_issue1592ws.c
+    line: 217
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_websocket_control_frames.c
+    line: 287
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: test/test_websocket_frames.c
+    line: 247
+    algorithm: SHA-1
+    verdict: noise
+    why: "test file or test certificate/key fixture"
+  - file: src/SSLSocket.c
+    line: 599
+    algorithm: TLS-1.2
+    verdict: real
+    found_by: review
+    why: "SSL_CTX_new(TLSv1_2_client_method()) pins TLS 1.2 in OpenSSL < 1.1 branch"
+
+# Deliberately not counted:
+# - src/WebSocket.c:133,404-407: rand() fallback for RFC 6455 WebSocket masking key / UUID (non-secret).
+# - src/MQTTAsyncUtils.c:168 and src/Tree.c:636: rand() used for reconnect jitter and internal tree test.
+# - src/SSLSocket.c:572: TLS_client_method() negotiates TLS 1.2/1.3.

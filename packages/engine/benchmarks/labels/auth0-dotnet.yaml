@@ -1,0 +1,1884 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+repo: auth0-dotnet
+findings:
+  - file: src/Auth0.ManagementApi/Types/ClientCredentialAlgorithmEnum.cs
+    line: 118
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ClientCredentialAlgorithmEnum.cs
+    line: 120
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ClientCredentialAlgorithmEnum.cs
+    line: 122
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ClientCredentialAlgorithmEnum.cs
+    line: 124
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ClientCredentialAlgorithmEnum.cs
+    line: 126
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionDpopSigningAlgEnum.cs
+    line: 116
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionDpopSigningAlgEnum.cs
+    line: 118
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionDpopSigningAlgEnum.cs
+    line: 120
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 126
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 128
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 130
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 132
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 134
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 136
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionIdTokenSignedResponseAlgEnum.cs
+    line: 138
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 130
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 132
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 134
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 136
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 138
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 140
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionTokenEndpointAuthSigningAlgEnum.cs
+    line: 142
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 126
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 128
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 130
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 132
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 134
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 136
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 138
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 140
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyAlgorithmEnum.cs
+    line: 142
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyCurveEnum.cs
+    line: 113
+    algorithm: ECDSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyCurveEnum.cs
+    line: 115
+    algorithm: ECDSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyCurveEnum.cs
+    line: 117
+    algorithm: ECDSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum.cs
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum.cs
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum.cs
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum.cs
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 143
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 145
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 143
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 145
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum.cs
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum.cs
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum.cs
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum.cs
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 143
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 145
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 143
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 145
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum.cs
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum.cs
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum.cs
+    line: 137
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum.cs
+    line: 139
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 143
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsDpopSigningAlgEnum.cs
+    line: 145
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 141
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 143
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsDpopSigningAlgEnum.cs
+    line: 145
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIdTokenSignedResponseAlgsItemEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 150
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 154
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 156
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 146
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 148
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 150
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 152
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 154
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 156
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 158
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 160
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FlowsVaultConnectioSetupJwtAlgorithmEnum.cs
+    line: 162
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 121
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 123
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 125
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 127
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 129
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 131
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PostConnectionKeysAlgEnum.cs
+    line: 133
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PublicKeyCredentialAlgorithmEnum.cs
+    line: 114
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PublicKeyCredentialAlgorithmEnum.cs
+    line: 116
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/PublicKeyCredentialAlgorithmEnum.cs
+    line: 118
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 124
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 126
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 128
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 130
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 132
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 134
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/RotateConnectionKeysSigningAlgEnum.cs
+    line: 136
+    algorithm: JWT-ES256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/SigningAlgorithmEnum.cs
+    line: 117
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/SigningAlgorithmEnum.cs
+    line: 119
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/SigningAlgorithmEnum.cs
+    line: 121
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ConnectionSignatureAlgorithmEnumSaml.cs
+    line: 116
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/ConnectionSignatureMethodOAuth1.cs
+    line: 110
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject2OptionsSignatureAlgorithmEnum.cs
+    line: 133
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject3OptionsSignatureAlgorithmEnum.cs
+    line: 133
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject2OptionsSignatureAlgorithmEnum.cs
+    line: 135
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject3OptionsSignatureAlgorithmEnum.cs
+    line: 135
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject2OptionsSignatureAlgorithmEnum.cs
+    line: 133
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject3OptionsSignatureAlgorithmEnum.cs
+    line: 133
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject2OptionsSignatureAlgorithmEnum.cs
+    line: 135
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject3OptionsSignatureAlgorithmEnum.cs
+    line: 135
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject2OptionsSignatureAlgorithmEnum.cs
+    line: 133
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject3OptionsSignatureAlgorithmEnum.cs
+    line: 133
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsSignatureAlgorithmEnum.cs
+    line: 135
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsSignatureAlgorithmEnum.cs
+    line: 135
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/PushedAuthorizationRequestTests.cs
+    line: 90
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/PushedAuthorizationRequestTests.cs
+    line: 128
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 75
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 106
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 141
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AuthorizationCodeNonceValidationTests.cs
+    line: 32
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/CibaIdTokenValidationTests.cs
+    line: 30
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 181
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 201
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 222
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 240
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 260
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 281
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwksKeySafetyTests.cs
+    line: 39
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwtTokenFactoryTests.cs
+    line: 16
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwtTokenFactoryTests.cs
+    line: 28
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwtTokenFactoryTests.cs
+    line: 51
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/SymmetricSignedDecoderTests.cs
+    line: 41
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.IntegrationTests/ResourceServerTests.cs
+    line: 72
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.IntegrationTests/ResourceServerTests.cs
+    line: 127
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/PushedAuthorizationRequestTests.cs
+    line: 95
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/PushedAuthorizationRequestTests.cs
+    line: 136
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 86
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 117
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 149
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/TokenTests.cs
+    line: 163
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AuthorizationCodeNonceValidationTests.cs
+    line: 33
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/CibaIdTokenValidationTests.cs
+    line: 31
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 182
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 202
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 223
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 241
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 261
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/IdTokenClaimValidatorTests.cs
+    line: 282
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwtTokenFactoryTests.cs
+    line: 18
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwtTokenFactoryTests.cs
+    line: 30
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwtTokenFactoryTests.cs
+    line: 53
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/SymmetricSignedDecoderTests.cs
+    line: 43
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwksKeySafetyTests.cs
+    line: 192
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwksKeySafetyTests.cs
+    line: 232
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwksKeySafetyTests.cs
+    line: 233
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Clients/Credentials/CreateTest.cs
+    line: 27
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Clients/Credentials/GetTest.cs
+    line: 19
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Clients/Credentials/ListTest.cs
+    line: 20
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Clients/Credentials/UpdateTest.cs
+    line: 24
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Keys/CustomSigning/GetTest.cs
+    line: 24
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Keys/CustomSigning/GetTest.cs
+    line: 27
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Keys/CustomSigning/SetTest.cs
+    line: 36
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/Keys/CustomSigning/SetTest.cs
+    line: 39
+    algorithm: ECDSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: src/Auth0.ManagementApi/Clients/Credentials/CredentialsClient.cs
+    line: 777
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "XML doc comment example JSON"
+  - file: src/Auth0.ManagementApi/Clients/Credentials/ICredentialsClient.cs
+    line: 32
+    algorithm: JWT-RS256
+    verdict: noise
+    why: "XML doc comment example JSON"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyTypeEnum.cs
+    line: 113
+    algorithm: RSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ResourceServerTokenEncryptionAlgorithmEnum.cs
+    line: 128
+    algorithm: RSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ResourceServerTokenEncryptionAlgorithmEnum.cs
+    line: 130
+    algorithm: RSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/ResourceServerTokenEncryptionAlgorithmEnum.cs
+    line: 132
+    algorithm: RSA
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FormFieldPasswordConfigHashEnum.cs
+    line: 120
+    algorithm: MD5
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: src/Auth0.ManagementApi/Types/FormFieldPasswordConfigHashEnum.cs
+    line: 122
+    algorithm: SHA-1
+    verdict: noise
+    why: "auto-generated Management API enum string constant (schema data, not crypto execution)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AsymmetricSignedDecoderTests.cs
+    line: 10
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AsymmetricSignedDecoderTests.cs
+    line: 37
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AuthorizationCodeNonceValidationTests.cs
+    line: 130
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/CibaIdTokenValidationTests.cs
+    line: 120
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwksKeySafetyTests.cs
+    line: 190
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/ResourceServers/CreateTest.cs
+    line: 58
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/ResourceServers/GetTest.cs
+    line: 52
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/ResourceServers/ListTest.cs
+    line: 44
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/ResourceServers/SearchTest.cs
+    line: 40
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.ManagementApi.Test/Unit/MockServer/ResourceServers/UpdateTest.cs
+    line: 56
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: src/Auth0.ManagementApi/Types/ClientEncryptionKey.cs
+    line: 17
+    algorithm: RSA
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/CustomSigningKeyJwk.cs
+    line: 89
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject2Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject3Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedObject5Options.cs
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject2Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject3Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionCreatedPreviousObject5Options.cs
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject2Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject3Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedObject5Options.cs
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject2Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject3Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionDeletedPreviousObject5Options.cs
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject2Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject3Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedObject5Options.cs
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject2Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject3Options.cs
+    line: 123
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: src/Auth0.ManagementApi/Types/EventStreamCloudEventConnectionUpdatedPreviousObject5Options.cs
+    line: 134
+    algorithm: SHA-1
+    verdict: noise
+    why: "XML doc comment / field description in auto-generated Management API DTO"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AuthorizationCodeNonceValidationTests.cs
+    line: 31
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AuthorizationCodeNonceValidationTests.cs
+    line: 70
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/AuthorizationCodeNonceValidationTests.cs
+    line: 95
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/CibaIdTokenValidationTests.cs
+    line: 29
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/CibaIdTokenValidationTests.cs
+    line: 66
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: tests/Auth0.AuthenticationApi.IntegrationTests/Tokens/JwksKeySafetyTests.cs
+    line: 103
+    algorithm: RSA
+    verdict: noise
+    why: "test file (auto-detected via .csproj)"
+  - file: src/Auth0.AuthenticationApi/Tokens/AsymmetricSignedDecoder.cs
+    line: 10
+    algorithm: JWT-RS256
+    verdict: real
+    found_by: review
+    why: "configures SignedDecoder with custom JwtSignatureAlgorithm.RS256 enum to verify ID tokens"
+
+# Deliberately not counted:
+# - src/Auth0.ManagementApi/Types/*Enum.cs: Fern-generated REST API DTO constants describing Auth0 server-side options (not crypto performed by the SDK).
+# - src/Auth0.AuthenticationApi/Tokens/JwtTokenFactory.cs:23: accepts caller-supplied algorithm string and SecurityKey.
+# - src/Auth0.AuthenticationApi/Tokens/IdTokenValidator.cs:38: switch case comparing caller-supplied JwtSignatureAlgorithm.RS256.

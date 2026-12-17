@@ -1,0 +1,28 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+repo: webgoat-net
+findings:
+  - file: WebGoat/Content/EncryptVSEncode.aspx.cs
+    line: 102
+    algorithm: SHA-1
+    verdict: real
+    why: "hashes input with new SHA1Managed()"
+  - file: WebGoat/App_Code/Encoder.cs
+    line: 38
+    algorithm: Weak-KDF
+    verdict: real
+    why: "2-arg new Rfc2898DeriveBytes(sharedSecret, _salt) defaults to 1000 iterations"
+  - file: WebGoat/App_Code/Encoder.cs
+    line: 99
+    algorithm: Weak-KDF
+    verdict: real
+    why: "2-arg new Rfc2898DeriveBytes(sharedSecret, _salt) defaults to 1000 iterations"
+  - file: WebGoat/Content/EncryptVSEncode.aspx.cs
+    line: 47
+    algorithm: SHA-1
+    verdict: noise
+    why: "display label string and WG_Hash.Sha1 enum argument, not the crypto call"
+
+# Deliberately not counted:
+# - WebGoat/App_Code/WeakRandom.cs and VeryWeakRandom.cs: custom toy PRNG classes (not System.Random).
+# - WebGoat/App_Code/Encoder.cs:42,103: RijndaelManaged uses default CBC mode and 256-bit key (not ECB/AES-128).
+# - WebGoat/Code/SQLiteMembershipProvider.cs:1743: error message mentioning HashAlgorithm.Create().

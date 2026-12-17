@@ -1,0 +1,9 @@
+# Time-boxed exceptions for pip-audit in .github/workflows/security.yml
+#
+# To temporarily ignore a vulnerability (for example when no upstream fix exists yet
+# or the vulnerable code path is unreachable), add one advisory ID per line with a
+# comment documenting the reason, owner, and review/expiry date:
+#
+#   GHSA-xxxx-yyyy-zzzz  # reason: not reachable; owner: @handle; review: 2027-01-15
+#
+# Lines starting with '#' and blank lines are ignored.

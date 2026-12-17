@@ -1,0 +1,25 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Keep secrets and bulky local folders out of Docker build contexts (and out of images).
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv*
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/*.egg-info
+**/node_modules
+**/.next
+**/*.db
+**/*.db-*
+**/*.sqlite*
+**/tmp_repos
+**/repos_tmp
+.git
+.private
+/AGENTS.md
+/CLAUDE.md
+/CONTEXT.md

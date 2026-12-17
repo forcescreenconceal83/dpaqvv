@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "quantumpatch",
+  "version": "0.1.0",
+  "description": "OpenAI Codex plugin for post-quantum cryptography auditing, verified remediation, PR diff review, and CycloneDX 1.6 CBOM generation powered by QuantumPatch.",
+  "author": {
+    "name": "QuantumPatch Contributors"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Abbas-coding/quantumpatch",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "QuantumPatch",
+        "shortDescription": "Find, fix, and inventory quantum-vulnerable cryptography",
+        "longDescription": "Scan repositories and git diffs for weak classical and quantum-vulnerable cryptography, verify Tier-1 drop-in fixes, plan NIST FIPS 203/204/205 migrations, and export CycloneDX 1.6 CBOMs.",
+        "developerName": "QuantumPatch Contributors",
+        "category": "Security",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Audit this repository for weak and quantum-vulnerable cryptography by migration wave",
+          "Review my current git diff for newly introduced weak cryptography",
+          "Generate a CycloneDX 1.6 CBOM and NIST PQC compliance summary"
+        ]
+      }
+    }
+  }
+}

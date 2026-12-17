@@ -1,0 +1,23 @@
+repo: dvna
+# Labelled 2026-12-19 by reading each hit, then searching the repo for crypto the scanner missed
+# (found_by: review). Rules for "real" vs "noise": see ../README.md.
+findings:
+  - file: core/authHandler.js
+    line: 3
+    algorithm: MD5
+    verdict: real
+    why: require('md5'), a library whose only job is MD5; used below for reset tokens
+
+  - file: core/authHandler.js
+    line: 49
+    algorithm: MD5
+    verdict: real
+    why: password-reset token is md5(login), so anyone can forge it
+
+  - file: core/authHandler.js
+    line: 78
+    algorithm: MD5
+    verdict: real
+    why: same forgeable md5(login) token, checked when the new password is set
+
+  # No misses found. Passwords use bcrypt (fine).

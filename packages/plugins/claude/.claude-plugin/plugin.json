@@ -1,0 +1,20 @@
+{
+  "name": "quantumpatch",
+  "version": "0.1.0",
+  "description": "Claude Code plugin for post-quantum cryptography auditing, verified remediation, isolated PR review, and CycloneDX 1.6 CBOM generation powered by QuantumPatch.",
+  "author": {
+    "name": "QuantumPatch Contributors"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Abbas-coding/quantumpatch",
+  "keywords": [
+    "post-quantum",
+    "cryptography",
+    "pqc",
+    "security",
+    "cbom",
+    "nist",
+    "fips-203",
+    "fips-204"
+  ]
+}

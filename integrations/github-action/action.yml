@@ -1,0 +1,383 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+name: "QuantumPatch PQC Gate"
+description: "Scan repositories for quantum-vulnerable cryptography, export SARIF 2.1.0 & CycloneDX 1.6 CBOM, and enforce PQC readiness gates."
+author: "QuantumPatch"
+
+branding:
+  icon: "shield"
+  color: "teal"
+
+inputs:
+  path:
+    description: "Workspace path to scan"
+    required: false
+    default: "."
+  diff:
+    description: "Optional git diff ref for incremental PR scanning (e.g. origin/main...HEAD)"
+    required: false
+    default: ""
+  config:
+    description: "Optional path to quantumpatch.yaml policy config (auto-discovered at repo root when omitted)"
+    required: false
+    default: ""
+  policy-from-base:
+    description: "On pull_request events, read quantumpatch.yaml (gates, suppressions, tier2) from the base branch instead of the PR head (true/false)"
+    required: false
+    default: "true"
+  compliance-profile:
+    description: "Optional compliance profile override (NIST_PQC | CNSA_2_0 | EU_PQC; defaults to quantumpatch.yaml or NIST_PQC)"
+    required: false
+    default: ""
+  shelf-life:
+    description: "Optional data shelf-life years override (1-50; defaults to quantumpatch.yaml or 10)"
+    required: false
+    default: ""
+  min-readiness-score:
+    description: "Minimum readiness score required to pass gate (0-100)"
+    required: false
+    default: ""
+  fail-on-tier1:
+    description: "Fail gate if any active Tier-1 finding remains (true/false)"
+    required: false
+    default: "false"
+  fail-on-severity:
+    description: "Fail gate if any active finding is at or above this severity (critical | high | medium | low)"
+    required: false
+    default: ""
+  fail-on-wave:
+    description: "Fail gate if any active finding is in migration wave <= N (1 | 2 | 3)"
+    required: false
+    default: ""
+  include-noise:
+    description: "Include likely_noise findings that are hidden by default (true/false)"
+    required: false
+    default: "false"
+  max-sarif-results:
+    description: "Maximum SARIF results per run (default 5000 for GitHub Code Scanning; 0 = unlimited)"
+    required: false
+    default: "5000"
+  sarif-file:
+    description: "Output SARIF 2.1.0 path"
+    required: false
+    default: "quantumpatch-results.sarif"
+  cbom-file:
+    description: "Output CycloneDX 1.6 CBOM path"
+    required: false
+    default: "quantumpatch-cbom.json"
+  upload-sarif:
+    description: "Upload SARIF 2.1.0 to GitHub Code Scanning (true/false; skipped gracefully on fork PRs)"
+    required: false
+    default: "true"
+  comment-pr:
+    description: "Post sticky PR summary comment when running on pull_request (true/false; degrades gracefully on read-only fork tokens)"
+    required: false
+    default: "true"
+  python-version:
+    description: "Python version for setup-python"
+    required: false
+    default: "3.13"
+
+outputs:
+  readiness-score:
+    description: "Quantum readiness score (0-100)"
+    value: ${{ steps.scan.outputs.readiness-score }}
+  findings-count:
+    description: "Number of active confirmed findings"
+    value: ${{ steps.scan.outputs.findings-count }}
+  tier1-count:
+    description: "Number of active Tier-1 findings"
+    value: ${{ steps.scan.outputs.tier1-count }}
+  tier2-count:
+    description: "Number of active Tier-2 findings"
+    value: ${{ steps.scan.outputs.tier2-count }}
+  noise-hidden-count:
+    description: "Number of likely_noise findings hidden from results"
+    value: ${{ steps.scan.outputs.noise-hidden-count }}
+  policy-file-changed:
+    description: "Whether the PR modified quantumpatch.yaml / policy config (true/false)"
+    value: ${{ steps.scan.outputs.policy-file-changed }}
+  sarif-file:
+    description: "Path to generated SARIF 2.1.0 file"
+    value: ${{ inputs.sarif-file }}
+  cbom-file:
+    description: "Path to generated CycloneDX 1.6 CBOM file"
+    value: ${{ inputs.cbom-file }}
+  gate-passed:
+    description: "Whether policy gates passed (true/false)"
+    value: ${{ steps.scan.outputs.gate-passed }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install QuantumPatch CLI
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        if [ -d "$ACTION_PATH/../../packages/engine" ] && [ -d "$ACTION_PATH/../../packages/cli" ]; then
+          pip install --quiet -- "$ACTION_PATH/../../packages/engine[parsers]" "$ACTION_PATH/../../packages/cli"
+        else
+          echo "::error::Local packages/engine and packages/cli were not found under ACTION_PATH. Installing from PyPI is disabled until official packages are published."
+          exit 1
+        fi
+
+    - name: Run QuantumPatch PQC Scan
+      id: scan
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_DIFF: ${{ inputs.diff }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_POLICY_FROM_BASE: ${{ inputs.policy-from-base }}
+        INPUT_PROFILE: ${{ inputs.compliance-profile }}
+        INPUT_SHELF_LIFE: ${{ inputs.shelf-life }}
+        INPUT_MIN_SCORE: ${{ inputs.min-readiness-score }}
+        INPUT_FAIL_ON_TIER1: ${{ inputs.fail-on-tier1 }}
+        INPUT_FAIL_ON_SEVERITY: ${{ inputs.fail-on-severity }}
+        INPUT_FAIL_ON_WAVE: ${{ inputs.fail-on-wave }}
+        INPUT_INCLUDE_NOISE: ${{ inputs.include-noise }}
+        INPUT_MAX_SARIF_RESULTS: ${{ inputs.max-sarif-results }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_CBOM_FILE: ${{ inputs.cbom-file }}
+        INPUT_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        EVENT_NAME: ${{ github.event_name }}
+        BASE_REF: ${{ github.base_ref }}
+      run: |
+        set -euo pipefail
+
+        # Reject git diff refs starting with '-' so git cannot interpret them as flags.
+        if [ -n "$INPUT_DIFF" ] && [[ "$INPUT_DIFF" == -* ]]; then
+          echo "::error::Invalid diff ref '$INPUT_DIFF': must not start with '-'."
+          exit 1
+        fi
+
+        # Resolve trusted policy file (from base branch by default on pull_request events so a PR
+        # cannot loosen gates, add suppressions, or enable tier2 automatic fixes for itself).
+        EFFECTIVE_CONFIG="$INPUT_CONFIG"
+        POLICY_CHANGED="false"
+        POLICY_WARNING=""
+
+        if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_REF" ]; then
+          python - <<'PY'
+        import os, pathlib, subprocess, sys
+
+        base_ref = os.environ["BASE_REF"]
+        input_path = os.environ.get("INPUT_PATH", ".") or "."
+        input_config = os.environ.get("INPUT_CONFIG", "").strip()
+        policy_from_base = os.environ.get("INPUT_POLICY_FROM_BASE", "true").strip().lower() == "true"
+        runner_temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+        state_path = runner_temp / "quantumpatch-policy-state.env"
+
+        base_spec = f"origin/{base_ref}"
+        verify = subprocess.run(["git", "rev-parse", "--verify", "--quiet", base_spec], capture_output=True, text=True)
+        if verify.returncode != 0:
+            if policy_from_base:
+                print(
+                    f"::error::Base ref '{base_spec}' is not available (set fetch-depth: 0 on actions/checkout, "
+                    "or set policy-from-base: 'false' to opt out).",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            state_path.write_text("POLICY_CHANGED=false\n", encoding="utf-8")
+            sys.exit(0)
+
+        repo_root = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+        scan_root = (pathlib.Path.cwd() / input_path).resolve()
+        try:
+            rel_prefix = scan_root.relative_to(repo_root).as_posix()
+        except ValueError:
+            rel_prefix = "."
+
+        def _join_rel(name: str) -> str:
+            cleaned = name.replace("\\", "/").lstrip("./")
+            if rel_prefix in ("", "."):
+                return cleaned
+            return f"{rel_prefix}/{cleaned}"
+
+        candidates = [_join_rel(input_config)] if input_config else [_join_rel("quantumpatch.yaml"), _join_rel(".quantumpatch.yaml")]
+        diff_proc = subprocess.run(
+            ["git", "diff", "--name-only", f"{base_spec}...HEAD", "--", *candidates],
+            capture_output=True,
+            text=True,
+        )
+        changed_files = [line.strip() for line in diff_proc.stdout.splitlines() if line.strip()]
+        policy_changed = bool(changed_files)
+        effective_config = input_config
+        policy_warning = ""
+
+        if policy_from_base:
+            base_policy_out = runner_temp / "quantumpatch-base-policy.yaml"
+            loaded_from = ""
+            for cand in candidates:
+                show = subprocess.run(["git", "show", f"{base_spec}:{cand}"], capture_output=True)
+                if show.returncode == 0:
+                    base_policy_out.write_bytes(show.stdout)
+                    loaded_from = cand
+                    break
+            if not loaded_from:
+                if input_config:
+                    print(
+                        f"::error::Policy file '{input_config}' was not found on base branch '{base_spec}'. "
+                        "A PR cannot introduce a new policy file while policy-from-base is enabled.",
+                        file=sys.stderr,
+                    )
+                    sys.exit(1)
+                # Base branch has no policy file: enforce clean defaults instead of any PR-added quantumpatch.yaml.
+                base_policy_out.write_text("{}\n", encoding="utf-8")
+            effective_config = str(base_policy_out)
+
+        if policy_changed:
+            changed_str = ", ".join(changed_files)
+            if policy_from_base:
+                policy_warning = (
+                    f"This PR modifies `{changed_str}`. Policy was evaluated using `{base_spec}` "
+                    "(not the PR head) so a PR cannot weaken `gates`, add `suppressions`, or enable `tier2`. "
+                    "A maintainer should review the policy diff before merging."
+                )
+            else:
+                policy_warning = (
+                    f"This PR modifies `{changed_str}` (which controls `gates`, `suppressions`, and `tier2`). "
+                    "A maintainer must carefully review the policy diff before merging."
+                )
+            print(f"::warning::{policy_warning}")
+
+        lines = [
+            f"POLICY_CHANGED={'true' if policy_changed else 'false'}",
+            f"EFFECTIVE_CONFIG={effective_config}",
+            f"POLICY_WARNING={policy_warning}",
+        ]
+        state_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        PY
+
+          if [ -f "$RUNNER_TEMP/quantumpatch-policy-state.env" ]; then
+            while IFS='=' read -r k v; do
+              case "$k" in
+                POLICY_CHANGED) POLICY_CHANGED="$v" ;;
+                EFFECTIVE_CONFIG) EFFECTIVE_CONFIG="$v" ;;
+                POLICY_WARNING) POLICY_WARNING="$v" ;;
+              esac
+            done < "$RUNNER_TEMP/quantumpatch-policy-state.env"
+          fi
+        fi
+
+        ARGS=(
+          "--repo-url" "$INPUT_REPO_URL"
+          "--format" "sarif"
+          "--out" "$INPUT_SARIF_FILE"
+          "--cbom-out" "$INPUT_CBOM_FILE"
+          "--markdown-summary" "$RUNNER_TEMP/quantumpatch-summary.md"
+          "--metrics-out" "$RUNNER_TEMP/quantumpatch-metrics.json"
+          "--max-sarif-results" "$INPUT_MAX_SARIF_RESULTS"
+        )
+        if [ -n "$INPUT_PROFILE" ]; then
+          ARGS+=("--profile" "$INPUT_PROFILE")
+        fi
+        if [ -n "$INPUT_SHELF_LIFE" ]; then
+          ARGS+=("--shelf-life" "$INPUT_SHELF_LIFE")
+        fi
+        if [ -n "$INPUT_DIFF" ]; then
+          ARGS+=("--diff" "$INPUT_DIFF")
+        fi
+        if [ -n "$EFFECTIVE_CONFIG" ]; then
+          ARGS+=("--config" "$EFFECTIVE_CONFIG")
+        fi
+        if [ -n "$INPUT_MIN_SCORE" ]; then
+          ARGS+=("--min-score" "$INPUT_MIN_SCORE")
+        fi
+        if [ "$INPUT_FAIL_ON_TIER1" = "true" ]; then
+          ARGS+=("--fail-on-tier1")
+        fi
+        if [ -n "$INPUT_FAIL_ON_SEVERITY" ]; then
+          ARGS+=("--fail-on-severity" "$INPUT_FAIL_ON_SEVERITY")
+        fi
+        if [ -n "$INPUT_FAIL_ON_WAVE" ]; then
+          ARGS+=("--fail-on-wave" "$INPUT_FAIL_ON_WAVE")
+        fi
+        if [ "$INPUT_INCLUDE_NOISE" = "true" ]; then
+          ARGS+=("--include-noise")
+        fi
+        if [ -n "$POLICY_WARNING" ]; then
+          ARGS+=("--policy-changed-warning" "$POLICY_WARNING")
+        fi
+
+        set +e
+        quantumpatch scan "${ARGS[@]}" -- "$INPUT_PATH"
+        EXIT_CODE=$?
+        set -e
+
+        POLICY_CHANGED="$POLICY_CHANGED" python - <<'PY'
+        import json, os, pathlib
+        metrics_path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "quantumpatch-metrics.json"
+        data = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.is_file() else {}
+        out_file = pathlib.Path(os.environ["GITHUB_OUTPUT"])
+        with out_file.open("a", encoding="utf-8") as fh:
+            fh.write(f"readiness-score={data.get('readiness_score', 0)}\n")
+            fh.write(f"findings-count={data.get('confirmed_count', 0)}\n")
+            fh.write(f"tier1-count={data.get('tier1_count', 0)}\n")
+            fh.write(f"tier2-count={data.get('tier2_count', 0)}\n")
+            fh.write(f"noise-hidden-count={data.get('noise_hidden_count', 0)}\n")
+            fh.write(f"policy-file-changed={os.environ.get('POLICY_CHANGED', 'false')}\n")
+            passed = "true" if data.get("gate", {}).get("passed", False) else "false"
+            fh.write(f"gate-passed={passed}\n")
+        PY
+
+        echo "gate_exit_code=$EXIT_CODE" >> "$GITHUB_ENV"
+
+    - name: Notice when SARIF upload is skipped on fork PR
+      if: ${{ always() && inputs.upload-sarif == 'true' && github.event.pull_request.head.repo.fork == true }}
+      shell: bash
+      run: |
+        echo "::notice::Skipping SARIF upload to GitHub Code Scanning on fork pull request (read-only GITHUB_TOKEN). Policy gate enforcement still runs."
+
+    - name: Upload SARIF 2.1.0 to GitHub Security
+      if: ${{ always() && inputs.upload-sarif == 'true' && github.event.pull_request.head.repo.fork != true }}
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+
+    - name: Post sticky PR readiness summary comment
+      if: ${{ always() && github.event_name == 'pull_request' && inputs.comment-pr == 'true' }}
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+      with:
+        script: |
+          const fs = require('fs');
+          const summaryPath = `${process.env.RUNNER_TEMP}/quantumpatch-summary.md`;
+          if (!fs.existsSync(summaryPath)) return;
+          const body = fs.readFileSync(summaryPath, 'utf8');
+          const marker = '<!-- quantumpatch-pr-summary -->';
+          const { owner, repo } = context.repo;
+          const issue_number = context.issue.number;
+          try {
+            const { data: comments } = await github.rest.issues.listComments({
+              owner, repo, issue_number, per_page: 100
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: existing.id, body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number, body
+              });
+            }
+          } catch (err) {
+            const status = err && (err.status || (err.response && err.response.status));
+            if (status === 403 || (err && String(err.message || '').includes('Resource not accessible by integration'))) {
+              core.notice('Skipping sticky PR comment: token lacks pull-requests:write permission (expected on fork PRs).');
+              return;
+            }
+            throw err;
+          }
+
+    - name: Enforce QuantumPatch Policy Gate
+      if: ${{ env.gate_exit_code != '0' }}
+      shell: bash
+      run: |
+        echo "::error::QuantumPatch PQC policy gate failed. See SARIF results or PR summary."
+        exit 1

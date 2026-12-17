@@ -1,0 +1,130 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Repositories the scanner is measured against, each pinned to an exact commit so results stay
+# comparable over time. Every scanner hit in these repos is labelled in labels/<name>.yaml.
+# Add repositories in languages the engine is learning (C/C++, Go, Java...) as support lands.
+
+repos:
+  - name: pygoat
+    url: https://github.com/adeyosemanputra/pygoat
+    commit: 2aa4cc14f251e4a780e94e200aed6b36a5b15c21
+    about: OWASP PyGoat, a deliberately vulnerable Django app (Python)
+
+  - name: nodegoat
+    url: https://github.com/OWASP/NodeGoat
+    commit: c5cb68a7084e4ae7dcc60e6a98768720a81841e8
+    about: OWASP NodeGoat, a deliberately vulnerable Express app (JavaScript)
+
+  - name: dvna
+    url: https://github.com/appsecco/dvna
+    commit: 9ba473add536f66ac9007966acb2a775dd31277a
+    about: Damn Vulnerable NodeJS Application (JavaScript)
+
+  - name: juice-shop
+    url: https://github.com/juice-shop/juice-shop
+    commit: ab1f9935be5aaaaab0e9f9cfe5daf6f237764f23
+    about: OWASP Juice Shop v20.5.0, a large vulnerable web shop (TypeScript/JavaScript)
+
+  - name: dvws-node
+    url: https://github.com/snoopysecurity/dvws-node
+    commit: 4221c04f132960a0ccca4bf5aa5f3a9f53172778
+    about: Damn Vulnerable Web Services, a deliberately vulnerable Node API (JavaScript)
+
+  - name: node-saml
+    url: https://github.com/node-saml/node-saml
+    commit: 3d083fb2e55765c1e1dcbc853f99ffbb498bb2e4
+    about: SAML 2.0 library behind passport-saml; XML signatures with RSA (TypeScript)
+
+  - name: node-jsonwebtoken
+    url: https://github.com/auth0/node-jsonwebtoken
+    commit: b924272f29192e12926b5414546f7c5bfcc9579d
+    about: auth0's JSON Web Token library (JavaScript)
+
+  - name: openid-client
+    url: https://github.com/panva/openid-client
+    commit: 0aff2a7d24eaa83c85ce71cfc3c343fd5ed0fc97
+    about: OpenID Connect / OAuth 2 client (TypeScript, WebCrypto JOSE); held out while the JS/TS analyzer was written
+
+  - name: web-push
+    url: https://github.com/web-push-libs/web-push
+    commit: 5cecd530ab2a0fc1ac45210232392c8c6877b01f
+    about: Web Push library for Node (ECDH P-256 payload encryption, ES256 VAPID); held out while test-folder detection was written
+
+  - name: java-jwt
+    url: https://github.com/auth0/java-jwt
+    commit: 46c4416d03dc3411fac2db234cd90cba5e5943f5
+    about: auth0's Java JSON Web Token library (Java, JCA RSA/ECDSA signing and verification)
+
+  - name: kjwt
+    url: https://github.com/nefilim/kjwt
+    commit: 4fca24e47bcf8255416fb3132a84af9ead6bc3f2
+    about: Functional Kotlin JWT/JWS library (Kotlin, JCA RSA/ECDSA/Ed25519)
+
+  - name: webgoat
+    url: https://github.com/WebGoat/WebGoat
+    commit: c69994f6c9733eb98aa46d00a1fd6d42de1d6380
+    about: OWASP WebGoat, a deliberately vulnerable Java/Spring web app (Java, Maven)
+
+  - name: auth0-android
+    url: https://github.com/auth0/Auth0.Android
+    commit: bee9a8a8ff3ab3a1a411a6ac6bccd0bbc20b600d
+    about: Auth0 Android SDK (Kotlin/Java, Gradle); held out while the Java/Kotlin Tree-sitter analyzer was written
+
+  - name: govwa
+    url: https://github.com/0c34/govwa
+    commit: 4058f79f31eeb4a36d8f1e64bba1f0c899646e6f
+    about: Go Vulnerable Web Application (Go, stdlib crypto and math/rand)
+
+  - name: golang-jwt
+    url: https://github.com/golang-jwt/jwt
+    commit: fbcecfe98dc2c57aade2cf21eea0ff1e757ae201
+    about: Standard Go JSON Web Token library (Go, RSA/ECDSA/Ed25519 signing methods)
+
+  - name: go-webauthn
+    url: https://github.com/go-webauthn/webauthn
+    commit: e1c5719e0530de85d6d490ddaef3c754e955e715
+    about: FIDO2/WebAuthn passkey library for Go (Go, COSE, ECDSA/RSA/Ed25519, x509)
+
+  - name: certmagic
+    url: https://github.com/caddyserver/certmagic
+    commit: 39d4023d8819502fd6ed74445c418af9b2a6ec70
+    about: Automated TLS certificate management library for Go (Go, TLS/x509/ACME); held out while the Go Tree-sitter analyzer was written
+
+  - name: webgoat-net
+    url: https://github.com/jerryhoff/WebGoat.NET
+    commit: 1c6cab19f9029673cd98ba8624bf9cc91d04bae9
+    about: OWASP WebGoat.NET, a deliberately vulnerable ASP.NET app (C#)
+
+  - name: jwt-dotnet
+    url: https://github.com/jwt-dotnet/jwt
+    commit: 4f939f68f99186ea0add35f1b6aace7ec6d703ad
+    about: Jwt.Net JSON Web Token library for .NET (C#, RSA/ECDSA/HMAC)
+
+  - name: auth0-dotnet
+    url: https://github.com/auth0/auth0.net
+    commit: e9321067f3459701eb6cadd9e3f0122428bef287
+    about: Auth0 .NET SDK (C#, IdentityModel/JWT/RSA/ECDSA); held out while the C# Tree-sitter analyzer was written
+
+  - name: hiredis
+    url: https://github.com/redis/hiredis
+    commit: 19a4db2a35f566e1d3f515b11d031020e090bd2f
+    about: Minimalistic C client library for Redis (C, OpenSSL TLS, CMake)
+
+  - name: jwt-cpp
+    url: https://github.com/Thalhammer/jwt-cpp
+    commit: c0aae33df51c81270f2fe89ce5345cabfcc29b04
+    about: Header-only C++ JSON Web Token library (C++, OpenSSL RSA/ECDSA/EdDSA, CMake)
+
+  - name: dvwa
+    url: https://github.com/digininja/DVWA
+    commit: 5c41a21910ff71d9aabfa356193c2fb9af035661
+    about: Damn Vulnerable Web Application (PHP, MD5 passwords and weak randomness)
+
+  - name: railsgoat
+    url: https://github.com/OWASP/railsgoat
+    commit: f5951f13089d85c979de09e7da3c8c0fb982f94a
+    about: OWASP RailsGoat, a deliberately vulnerable Ruby on Rails app (Ruby)
+
+  - name: paho-mqtt-c
+    url: https://github.com/eclipse-paho/paho.mqtt.c
+    commit: 3d4c01fa50d96e62f13e8a3634105d90379e79a5
+    about: Eclipse Paho MQTT C client (C, OpenSSL TLS and WebSocket SHA-1, CMake); held out while the C/C++ Tree-sitter analyzer was written

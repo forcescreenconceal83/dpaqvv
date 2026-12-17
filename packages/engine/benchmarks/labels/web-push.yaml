@@ -1,0 +1,80 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+repo: web-push
+# Labelled 2026-12-19, held out while test-folder detection (scanner/layout.py) was written: labelled
+# after that code was frozen, by reading each hit and searching src/ for crypto the scanner missed.
+# Rules: see ../README.md.
+findings:
+  - file: src/encryption-helper.js
+    line: 38
+    algorithm: ECDH
+    verdict: real
+    why: "payload encryption: an ephemeral P-256 ECDH key agreement (RFC 8291)"
+
+  - file: src/encryption-helper.js
+    line: 38
+    algorithm: ECDSA
+    verdict: noise
+    why: "the P-256 curve here is used for ECDH, reported on the same line as ECDH"
+
+  - file: src/vapid-helper.js
+    line: 39
+    algorithm: ECDH
+    verdict: noise
+    why: "no key agreement: createECDH only generates the VAPID signing key pair (labelled ECDSA)"
+
+  - file: src/vapid-helper.js
+    line: 39
+    algorithm: ECDSA
+    verdict: real
+    why: "generateVAPIDKeys makes the P-256 key pair VAPID signs with (createECDH used as a key generator)"
+
+  - file: src/vapid-helper.js
+    line: 225
+    algorithm: JWT-ES256
+    verdict: real
+    why: "VAPID JWTs are signed with ES256"
+
+  - file: src/web-push-constants.js
+    line: 3
+    algorithm: AES-128
+    verdict: real
+    why: "the aes128gcm content encoding encrypts payloads with AES-128-GCM"
+
+  # ---- likely noise: tests, fixtures, comments and mentions (each checked)
+  - {file: 'src/vapid-helper.js', line: 32, algorithm: ECDSA, verdict: noise, why: "in a comment"}
+  - {file: 'test/data/certs/cert.pem', line: 1, algorithm: RSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/data/certs/cert.pem', line: 29, algorithm: RSA-Signature, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/data/certs/example_ec_key.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/data/certs/example_ec_key_with_public_key.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/data/certs/example_ec_public_key.pem', line: 1, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-encryption-helper.js', line: 7, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-encryption-helper.js', line: 7, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-encryption-helper.js', line: 32, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-encryption-helper.js', line: 40, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-encryption-helper.js', line: 84, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-generate-request-details.js', line: 14, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-generate-request-details.js', line: 14, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-generate-request-details.js', line: 271, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/test-vapid-helper.js', line: 223, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testBrowsers.js', line: 208, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testBrowsers.js', line: 225, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 56, algorithm: ECDH, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 56, algorithm: ECDSA, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 196, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 199, algorithm: JWT-ES256, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 378, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 457, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 474, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 543, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+  - {file: 'test/testSendNotification.js', line: 809, algorithm: AES-128, verdict: noise, why: "in a test or fixture (not shipped)"}
+
+  # ---- missed by the scanner
+  - file: src/web-push-constants.js
+    line: 2
+    algorithm: AES-128
+    verdict: real
+    found_by: review
+    why: "the older aesgcm content encoding also uses AES-128-GCM; the name has no 128"
+
+# Not counted separately: ece.encrypt (src/encryption-helper.js:43) and jws.sign (src/vapid-helper.js:234)
+  # perform the encryption and signing configured on the lines above.
